@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص القرآن الكريم وتفسيره — السنة الأولى المشتركة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ══ DESIGN SYSTEM ══════════════════════════════════════════ */
+:root {
+  --ink:#16130e; --ink-soft:#3b3629; --ink-muted:#6b6252;
+  --cream:#faf7f2; --parchment:#f3ead8; --parchment-mid:#ece0c4;
+  --card:#ffffff;
+  --gold:#b5821a; --gold-bright:#d4a030; --gold-pale:#f5e6b8;
+  --green:#1b3d2c; --green-mid:#2e6347; --green-light:#4a8a62; --green-pale:#e6f0ea;
+  --q-color:#1b3d2c;
+  --border:#d9cdb0; --border-soft:#e8dfc8;
+  --shadow-sm:0 2px 8px rgba(22,19,14,.08);
+  --shadow-md:0 4px 20px rgba(22,19,14,.13);
+  --shadow-lg:0 10px 36px rgba(22,19,14,.22);
+  --font-quran:'Amiri Quran','Amiri',serif;
+  --font-head:'Amiri',serif;
+  --font-body:'Tajawal',sans-serif;
+  --r-sm:6px; --r-md:12px; --r-lg:18px;
+  --scale:1;
+}
+[data-theme="dark"] {
+  --ink:#ece6d8; --ink-soft:#d6cfbf; --ink-muted:#a79f8e;
+  --cream:#12160f; --parchment:#1d241b; --parchment-mid:#252d22;
+  --card:#171d15;
+  --green-pale:#1e2d23; --q-color:#9fd1b0;
+  --border:#34402f; --border-soft:#2a3427;
+  --gold-pale:#f0dca0;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.35); --shadow-md:0 4px 20px rgba(0,0,0,.45); --shadow-lg:0 10px 36px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:calc(16px * var(--scale))}
+body{
+  font-family:var(--font-body);background:var(--cream);color:var(--ink);line-height:1.85;min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 10%,rgba(181,130,26,.06) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 90%,rgba(46,99,71,.06) 0%,transparent 55%);
+  transition:background-color .25s,color .25s;
+}
+button{font-family:inherit}
+
+/* ══ HEADER ════════════════════════════════════════════════ */
+.site-header{background:var(--green);color:var(--cream);text-align:center;padding:2.6rem 1.5rem 2rem;position:relative;z-index:300}
+.site-header::before{content:'';position:absolute;inset:0;background-image:
+  repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(255,255,255,.025) 28px,rgba(255,255,255,.025) 29px),
+  repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(255,255,255,.025) 28px,rgba(255,255,255,.025) 29px)}
+.site-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 0%,var(--gold-bright) 30%,var(--gold) 50%,var(--gold-bright) 70%,transparent 100%)}
+.header-inner{position:relative;z-index:1}
+.header-ornament{font-family:var(--font-quran);font-size:clamp(1.3rem,4vw,2rem);color:var(--gold-bright);margin-bottom:.8rem;opacity:.9}
+.site-header h1{font-family:var(--font-head);font-size:clamp(1.6rem,5vw,2.5rem);font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);line-height:1.4;margin-bottom:.4rem}
+.subtitle{font-size:.9rem;color:#f5e6b8;font-weight:300;opacity:.85}
+
+/* tools */
+.tools{display:flex;justify-content:center;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap}
+.tool-btn{background:rgba(255,255,255,.1);border:1px solid rgba(212,160,48,.45);color:#f5e6b8;border-radius:30px;padding:.3rem .85rem;font-size:.8rem;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.35rem}
+.tool-btn:hover{background:var(--gold);border-color:var(--gold);color:#1b3d2c}
+
+/* overall progress */
+.progress-wrap{max-width:520px;margin:1.2rem auto 0;text-align:right}
+.progress-label{display:flex;justify-content:space-between;font-size:.8rem;color:#f5e6b8;margin-bottom:.35rem}
+.progress-track{height:8px;background:rgba(255,255,255,.14);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:20px;transition:width .4s}
+.progress-reset{background:none;border:none;color:rgba(245,230,184,.7);font-size:.75rem;cursor:pointer;text-decoration:underline}
+
+/* ══ SEARCH ════════════════════════════════════════════════ */
+.search-wrap{position:relative;max-width:520px;margin:1.3rem auto 0}
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(181,130,26,.5);border-radius:50px;padding:.55rem 1rem;gap:.6rem;transition:background .2s,border-color .2s}
+.search-box:focus-within{background:rgba(255,255,255,.18);border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(212,160,48,.2)}
+.search-icon{font-size:1rem;opacity:.7;flex-shrink:0}
+#searchInput{flex:1;background:transparent;border:none;outline:none;font-family:var(--font-body);font-size:.95rem;color:#fff;direction:rtl;min-width:0}
+#searchInput::placeholder{color:rgba(255,255,255,.55)}
+#searchInput::-webkit-search-cancel-button{display:none}
+.search-clear{background:transparent;border:none;color:rgba(255,255,255,.55);font-size:.85rem;cursor:pointer;flex-shrink:0;padding:0 .2rem;display:none}
+.search-clear:hover{color:var(--gold-bright)}
+.search-clear.visible{display:block}
+.search-hint{font-size:.72rem;color:rgba(245,230,184,.65);margin-top:.35rem}
+.exam-back-btn{display:table;margin:.8rem auto 0;padding:.6rem 1.4rem;border-radius:50px;background:linear-gradient(135deg,var(--gold),var(--gold-bright));color:#fff;font-family:var(--font-body);font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.exam-back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media print{.exam-back-btn{display:none !important}}
+.search-results{position:absolute;top:calc(100% + 8px);right:0;left:0;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);z-index:400;display:none;max-height:420px;overflow-y:auto;text-align:right}
+.search-results.visible{display:block}
+.search-result-item{display:flex;align-items:flex-start;gap:.7rem;padding:.75rem 1rem;cursor:pointer;border-bottom:1px solid var(--border-soft);transition:background .15s}
+.search-result-item:last-child{border-bottom:none}
+.search-result-item:hover,.search-result-item.kb{background:var(--parchment)}
+.sri-badge{flex-shrink:0;background:var(--green);color:#f5e6b8;font-size:.65rem;font-weight:700;padding:.2rem .5rem;border-radius:20px;margin-top:.15rem;white-space:nowrap}
+.sri-text{flex:1}
+.sri-title{font-family:var(--font-head);font-size:.93rem;font-weight:700;color:var(--green-mid);line-height:1.4;margin-bottom:.2rem}
+[data-theme="dark"] .sri-title{color:var(--q-color)}
+.sri-snippet{font-size:.8rem;color:var(--ink-muted);line-height:1.6}
+mark{background:var(--gold-pale);color:#16130e;border-radius:2px;padding:0 1px}
+.search-no-result{padding:1.2rem;text-align:center;color:var(--ink-muted);font-size:.9rem;font-family:var(--font-head)}
+
+/* ══ NAV BAR ════════════════════════════════════════════════ */
+.toc-wrapper{background:var(--green);position:sticky;top:0;z-index:200;box-shadow:0 3px 16px rgba(0,0,0,.25);border-bottom:2px solid rgba(181,130,26,.35)}
+.toc-inner{display:flex;align-items:center;gap:.4rem;padding:.5rem 1rem;overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:0 auto}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc-btn{flex-shrink:0;background:transparent;border:1px solid rgba(181,130,26,.4);color:#f5e6b8;font-size:.8rem;font-weight:500;padding:.3rem .85rem;border-radius:30px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.toc-btn:hover,.toc-btn.active{background:var(--gold);border-color:var(--gold);color:#1b3d2c;font-weight:700}
+
+/* ══ MAIN ════════════════════════════════════════════════════ */
+main{max-width:840px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+
+/* unit */
+.unit{margin-bottom:2.4rem;scroll-margin-top:64px}
+.unit-head{display:flex;align-items:center;gap:.9rem;margin:0 0 1rem;padding-bottom:.7rem;border-bottom:2px solid var(--border)}
+.unit-badge{width:2.8rem;height:2.8rem;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-mid));color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1.3rem;font-weight:700;flex-shrink:0;box-shadow:0 0 0 3px var(--gold-pale)}
+[data-theme="dark"] .unit-badge{box-shadow:0 0 0 3px rgba(181,130,26,.4)}
+.unit-head-text{flex:1}
+.unit-label{font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.unit-head h2{font-family:var(--font-head);font-size:clamp(1.25rem,3.4vw,1.6rem);color:var(--green);line-height:1.35}
+[data-theme="dark"] .unit-head h2{color:var(--q-color)}
+.unit-progress{font-size:.78rem;font-weight:700;color:var(--ink-muted);background:var(--parchment);border:1px solid var(--border-soft);border-radius:30px;padding:.15rem .7rem;white-space:nowrap}
+.unit-progress.complete{background:var(--green);color:var(--gold-pale);border-color:var(--green)}
+
+/* surah card */
+.surah-card{background:linear-gradient(135deg,var(--parchment) 0%,var(--parchment-mid) 100%);border:1px solid var(--border);border-right:4px solid var(--gold);border-radius:var(--r-md);padding:1rem 1.2rem;margin-bottom:1rem}
+.surah-card .body-text{margin-bottom:.5rem}
+
+/* ══ LESSON ══════════════════════════════════════════════════ */
+.lesson-section{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:1rem;box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .25s;scroll-margin-top:64px}
+.lesson-section:hover{box-shadow:var(--shadow-md)}
+.lesson-header{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;cursor:pointer;user-select:none;background:linear-gradient(135deg,var(--cream) 0%,var(--parchment) 100%);transition:background .2s}
+.lesson-header:hover{background:var(--parchment)}
+.lesson-header:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px}
+.lesson-header.open{background:linear-gradient(135deg,#1b3d2c 0%,#2e6347 100%)}
+.lesson-header-text{flex:1;min-width:0}
+.lesson-tag{display:inline-block;font-size:.7rem;font-weight:700;background:var(--green-pale);color:var(--green-mid);border:1px solid rgba(46,99,71,.2);padding:.18rem .65rem;border-radius:30px;margin-bottom:.25rem}
+[data-theme="dark"] .lesson-tag{color:var(--q-color)}
+.lesson-header h3{font-family:var(--font-head);font-size:clamp(.98rem,2.5vw,1.15rem);font-weight:700;color:var(--green);line-height:1.4}
+[data-theme="dark"] .lesson-header h3{color:var(--ink)}
+.lesson-header.open .lesson-tag{background:rgba(255,255,255,.15);color:var(--gold-bright);border-color:rgba(255,255,255,.2)}
+.lesson-header.open h3{color:#fff}
+.lesson-toggle-btn{font-size:1.2rem;color:var(--green-light);transition:transform .3s,color .2s;flex-shrink:0}
+.lesson-header.open .lesson-toggle-btn{color:var(--gold-bright);transform:rotate(180deg)}
+
+/* done button */
+.done-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;border:1.5px solid var(--border);background:var(--card);color:var(--ink-muted);border-radius:30px;padding:.22rem .7rem;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s}
+.done-icon{display:inline-flex;width:1.05rem;height:1.05rem;border-radius:50%;border:1.5px solid currentColor;align-items:center;justify-content:center;font-size:.65rem;color:var(--border)}
+.done-btn:hover{border-color:var(--green-light);color:var(--green-light)}
+.done-btn.done{background:var(--green-mid);border-color:var(--green-mid);color:#fff}
+.done-btn.done .done-icon{color:var(--green-mid);background:#fff;border-color:#fff}
+.lesson-header.open .done-btn:not(.done){background:transparent;color:var(--gold-pale);border-color:rgba(245,230,184,.5)}
+.lesson-header.open .done-btn.done{background:var(--gold);border-color:var(--gold);color:#1b3d2c}
+.lesson-header.open .done-btn.done .done-icon{color:var(--gold);background:#1b3d2c;border-color:#1b3d2c}
+
+.lesson-body{display:none;padding:1.2rem 1.2rem 1.4rem;border-top:1px solid var(--border-soft);animation:slideIn .25s ease}
+.lesson-body.open{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.lesson-pre{background:var(--green-pale);border:1px solid rgba(46,99,71,.15);border-radius:var(--r-md);padding:.8rem 1rem;margin-bottom:1rem}
+
+/* tabs */
+.tabs{display:flex;gap:.35rem;border-bottom:2px solid var(--border-soft);margin-bottom:1rem;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:.5rem .9rem;font-size:.88rem;font-weight:700;color:var(--ink-muted);cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
+.tab-btn:hover{color:var(--green-mid)}
+.tab-btn.active{color:var(--green);border-bottom-color:var(--gold)}
+[data-theme="dark"] .tab-btn.active{color:var(--q-color)}
+.tab-panel{display:none;animation:slideIn .2s ease}
+.tab-panel.active{display:block}
+.tab-panel.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{background:var(--gold-pale);box-shadow:0 0 0 6px var(--gold-pale)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.print-label{display:none}
+
+/* ══ CONTENT ═════════════════════════════════════════════════ */
+.section-h3{font-family:var(--font-head);font-size:.98rem;font-weight:700;color:var(--green-mid);margin:.6rem 0 .5rem;display:flex;align-items:center;gap:.5rem}
+.section-h3::after{content:'';flex:1;height:1px;background:var(--border)}
+[data-theme="dark"] .section-h3{color:var(--q-color)}
+.body-text{font-size:.96rem;color:var(--ink-soft);line-height:1.95}
+.body-text + .body-text{margin-top:.55rem}
+.body-text strong,li strong{color:var(--ink)}
+.saw{font-family:'Amiri','Traditional Arabic',serif;font-weight:400}
+.q{font-family:var(--font-quran);color:var(--q-color);font-size:1.07em;line-height:2.1}
+.num-list,.dot-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin:.5rem 0}
+.num-list{counter-reset:nc}
+.num-list>li{counter-increment:nc;padding-right:2.2rem;position:relative;font-size:.94rem;color:var(--ink-soft);line-height:1.9}
+.num-list>li::before{content:counter(nc);position:absolute;right:0;top:.2em;width:1.6rem;height:1.6rem;background:var(--green-mid);color:#fff;border-radius:50%;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dot-list>li{padding-right:1.3rem;position:relative;font-size:.94rem;color:var(--ink-soft);line-height:1.9}
+.dot-list>li::before{content:'◆';position:absolute;right:0;color:var(--gold);font-size:.55rem;top:.75em}
+li .num-list,li .dot-list{margin-top:.35rem;gap:.3rem}
+li .dot-list>li,li .num-list>li{font-size:.9rem}
+.table-wrap{overflow-x:auto;margin:.6rem 0;border-radius:var(--r-md);border:1px solid var(--border)}
+.styled-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.styled-table th{background:var(--green);color:#fff;padding:.6rem .8rem;text-align:center;font-family:var(--font-head);font-size:.95rem}
+.styled-table td{padding:.55rem .8rem;border-top:1px solid var(--border);border-left:1px solid var(--border-soft);color:var(--ink-soft);vertical-align:top;line-height:1.8}
+.styled-table td:first-child{font-weight:700;color:var(--ink);font-family:var(--font-head);font-size:.95rem;white-space:nowrap}
+.styled-table tr:nth-child(even) td{background:var(--parchment)}
+
+/* ══ FOOTER ════════════════════════════════════════════════ */
+.footer-bar{background:var(--green);color:#f5e6b8;text-align:center;padding:1.8rem 1.5rem;border-top:3px solid var(--gold)}
+.footer-verse{font-family:var(--font-quran);font-size:clamp(1.05rem,3vw,1.25rem);line-height:2}
+.footer-source{font-size:.78rem;opacity:.75;margin-top:.5rem}
+
+.to-top{position:fixed;bottom:1.2rem;left:1.2rem;width:2.6rem;height:2.6rem;border-radius:50%;border:none;background:var(--gold);color:#1b3d2c;font-size:1.1rem;font-weight:900;box-shadow:var(--shadow-md);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:150}
+.to-top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  main{padding:1.1rem .8rem 3rem}
+  .lesson-header{padding:.85rem .9rem;gap:.55rem}
+  .lesson-body{padding:1rem .9rem}
+  .done-text{display:none}
+  .done-btn{padding:.3rem .45rem}
+  .styled-table td:first-child{white-space:normal}
+}
+
+/* ══ PRINT ═════════════════════════════════════════════════ */
+@media print{
+  @page{margin:14mm 12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff !important;font-size:11.5pt}
+  .toc-wrapper,.search-wrap,.tools,.progress-wrap,.to-top,.done-btn,.lesson-toggle-btn,.tabs,.unit-progress{display:none !important}
+  .site-header{background:#fff !important;color:#000;padding:0 0 10mm}
+  .site-header::before,.site-header::after{display:none}
+  .site-header h1{color:#1b3d2c;text-shadow:none}
+  .subtitle,.header-ornament{color:#6b6252 !important}
+  .lesson-body,.tab-panel{display:block !important;animation:none !important}
+  .lesson-section{box-shadow:none;break-inside:auto;border-color:#ccc}
+  .lesson-header{background:#f3ead8 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .lesson-header h3{color:#1b3d2c !important}
+  .lesson-tag{background:#fff !important;color:#2e6347 !important}
+  .print-label{display:block;font-family:var(--font-head);font-weight:700;color:#2e6347;border-right:3px solid #b5821a;padding-right:.5rem;margin:.8rem 0 .4rem}
+  .unit{break-before:page}
+  .unit:first-of-type{break-before:auto}
+  .styled-table th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .footer-bar{background:#fff !important;color:#6b6252;border:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-ornament">﷽</div>
+    <h1>ملخص القرآن الكريم وتفسيره</h1>
+    <p class="subtitle">التعليم الثانوي · السنة الأولى المشتركة · مراجعة الوحدات العشر</p>
+
+    <div class="tools">
+      <button class="tool-btn" id="fontDown" title="تصغير الخط">ا−</button>
+      <button class="tool-btn" id="fontUp" title="تكبير الخط">ا+</button>
+      <button class="tool-btn" id="themeBtn" title="الوضع الداكن">🌙 <span id="themeText">داكن</span></button>
+      <button class="tool-btn" id="printBtn" title="طباعة الملخص كاملًا">🖨 طباعة</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>تقدّم المراجعة: <strong id="doneCount">0</strong> من 25 درسًا</span>
+        <button class="progress-reset" id="resetBtn">تصفير</button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="ابحث في الملخص… مثل: الصفح الجميل" autocomplete="off" aria-label="بحث">
+        <button class="search-clear" id="searchClear" title="مسح">✕</button>
+      </div>
+      <a href="index.html" class="exam-back-btn">✅ أنهيت المراجعة؟ ادخل صفحة الاختبار ←</a>
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-wrapper" aria-label="الوحدات">
+  <div class="toc-inner">
+    <button class="toc-btn" data-target="u1">مقدمة في التفسير</button>
+    <button class="toc-btn" data-target="u2">الفاتحة</button>
+    <button class="toc-btn" data-target="u3">يونس</button>
+    <button class="toc-btn" data-target="u4">هود</button>
+    <button class="toc-btn" data-target="u5">يوسف</button>
+    <button class="toc-btn" data-target="u6">الرعد</button>
+    <button class="toc-btn" data-target="u7">إبراهيم</button>
+    <button class="toc-btn" data-target="u8">الحجر</button>
+    <button class="toc-btn" data-target="u9">النحل</button>
+    <button class="toc-btn" data-target="u10">الإسراء</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="unit" id="u1">
+  <div class="unit-head">
+    <div class="unit-badge">1</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة الأولى</div>
+      <h2>مقدمة في التفسير</h2>
+    </div>
+    <div class="unit-progress" data-unit="u1"><span class="up-count">0</span>/<span class="up-total">4</span></div>
+  </div>
+  
+  
+<section class="lesson-section" id="l1" data-unit="u1">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الأول</div>
+      <h3>التعريف بعلم التفسير ونشأته</h3>
+    </div>
+    <button class="done-btn" data-lesson="l1" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">التعريف</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">مراحل النشأة</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">تفسير الصحابة</button><button class="tab-btn" role="tab" data-tab="3" aria-selected="false">مدرستا التفسير</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">التعريف</div><ul class="dot-list"><li><strong>لغةً:</strong> مصدر «فسّر»، ويدل على الكشف والبيان والإظهار.</li><li><strong>اصطلاحًا:</strong> بيان معاني القرآن الكريم.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">مراحل النشأة</div><ol class="num-list"><li><strong>مرحلة الفهم والتلقي:</strong> وفيها فترتان:<ul class="dot-list"><li>عهد النبي <span class="saw">ﷺ</span>: يبيّن للصحابة ما أشكل عليهم من معاني القرآن.</li><li>عهد الصحابة: لا يتجاوزون عشر آيات حتى يتعلموا ما فيهن من العلم والعمل.</li></ul></li><li><strong>مرحلة الكتابة والتدوين:</strong> وفيها فترتان:<ul class="dot-list"><li>بداية الجمع والكتابة: جمعه مع الحديث، أو تدوينه في مؤلفات مستقلة.</li><li>استقلال التفسير علمًا قائمًا بذاته: تفسير كل آية مرتبًا حسب المصحف، ومن أعلامه الطبري وابن أبي حاتم.</li></ul></li></ol></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">تفسير الصحابة</div><ul class="dot-list"><li>أشهرهم: الخلفاء الأربعة، وابن عباس، وابن مسعود، وأُبيّ بن كعب.</li><li>سبب تميّزه: عدالتهم وسلامة مقصدهم، وشهودهم نزول القرآن، وأنهم أهل اللسان العربي، وحسن فهمهم للنصوص.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="3"><div class="print-label">مدرستا التفسير</div><div class="table-wrap"><table class="styled-table"><thead><tr><th></th><th>التفسير بالمأثور</th><th>التفسير بالرأي</th></tr></thead><tbody><tr><td>المقصود</td><td>التفسير بالأثر المروي عن النبي <span class="saw">ﷺ</span> أو الصحابة أو التابعين</td><td>التفسير بالاجتهاد والاستنباط العقلي</td></tr><tr><td>منزلته</td><td>أعلى طرق التفسير منزلة</td><td>في المرتبة الثانية</td></tr><tr><td>أقسامه أو مصادره</td><td>القرآن، والسنة، وأقوال الصحابة، وأقوال التابعين</td><td>محمود: اجتهاد مبني على علم، وهو جائز. مذموم: صادر عن جهل أو هوى</td></tr><tr><td>من كتبه</td><td>جامع البيان (الطبري)، تفسير القرآن العظيم (ابن كثير)، أضواء البيان (الشنقيطي)</td><td>المحمود: محاسن التأويل (القاسمي)، البحر المحيط (أبو حيان الأندلسي)</td></tr></tbody></table></div><p class="body-text">ليس كل تفسير بالمأثور يصح الاحتجاج به.</p></div></div></div>
+</section>
+<section class="lesson-section" id="l2" data-unit="u1">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثاني</div>
+      <h3>أهمية علم التفسير وضوابطه</h3>
+    </div>
+    <button class="done-btn" data-lesson="l2" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">أهميته</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">ضوابطه</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">أهميته</div><ol class="num-list"><li>يتعلق بكتاب الله الخالد ومعجزته الدائمة.</li><li>داخل في قوله <span class="saw">ﷺ</span>: «خيركم من تعلّم القرآن وعلّمه».</li><li>المسلم مطالب بقراءة القرآن بتدبر وتفهّم.</li></ol></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">ضوابطه</div><p class="body-text">وُضعت حتى لا يكون التفسير قولًا على الله بغير علم، وهي:</p><ol class="num-list"><li><strong>سلامة العقيدة:</strong> التفسير المقبول هو الموافق لعقيدة سلف الأمة من الصحابة والتابعين وأئمة الإسلام.</li><li><strong>الاعتماد على أصح طرق التفسير:</strong> تفسير القرآن بالقرآن، وبالسنة، وبأقوال الصحابة، وبأقوال التابعين.</li><li><strong>معرفة اللغة العربية ومعاني الألفاظ، ومراعاة سياق الآية:</strong> لأن مراد المتكلم لا يظهر إلا من سياق كلامه.</li></ol></div></div></div>
+</section>
+<section class="lesson-section" id="l3" data-unit="u1">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثالث</div>
+      <h3>أبرز المؤلفات الموثوقة في التفسير</h3>
+    </div>
+    <button class="done-btn" data-lesson="l3" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="lesson-plain"><p class="body-text">كتب التفسير ليست على درجة واحدة من القبول، فالواجب الاعتماد على التفاسير الموثوقة التي التزم مؤلفوها بضوابط التفسير. وأبرزها:</p><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكتاب</th><th>المؤلف</th><th>أبرز ما يميّزه</th></tr></thead><tbody><tr><td>جامع البيان عن تأويل آي القرآن</td><td>ابن جرير الطبري</td><td>أهم كتب التفسير وأصحها، يذكر أقوال السلف بالأسانيد الثابتة</td></tr><tr><td>تفسير القرآن العظيم</td><td>ابن كثير الدمشقي</td><td>من أشهر كتب التفسير بالمأثور، ويأتي بعد تفسير الطبري</td></tr><tr><td>الدر المنثور في التفسير بالمأثور</td><td>جلال الدين السيوطي</td><td>أجمع ما أُلّف في التفسير بالمأثور</td></tr><tr><td>تيسير الكريم الرحمن في تفسير كلام المنان</td><td>عبد الرحمن بن ناصر السعدي</td><td>تفسير مختصر يبيّن المعنى الإجمالي ومقاصد القرآن وفوائده وأحكامه</td></tr><tr><td>أضواء البيان في إيضاح القرآن بالقرآن</td><td>محمد الأمين الشنقيطي</td><td>من أفضل المؤلفات المعاصرة، يفسّر القرآن بالقرآن ويعتني بالأحكام الفقهية</td></tr></tbody></table></div></div></div>
+</section>
+<section class="lesson-section" id="l4" data-unit="u1">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الرابع</div>
+      <h3>التقنية في خدمة القرآن الكريم وتفسيره</h3>
+    </div>
+    <button class="done-btn" data-lesson="l4" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="lesson-plain"><p class="body-text">خُدم علم القرآن وتفسيره بالمواقع والمستودعات الرقمية والتطبيقات الذكية، <strong>ويجب على الباحث أن يميّز المصادر الرقمية الموثوقة من غيرها حتى لا يقع في فهم خاطئ لكلام الله</strong>. ومن المصادر الموثوقة:</p><ol class="num-list"><li><strong>مصحف مدرستي:</strong> تطبيق تشرف عليه وزارة التعليم، يعرض السور المقررة للحفظ والتلاوة، ويتيح التفسير وحل الواجبات.</li><li><strong>الإصدارات الرقمية لمجمع الملك فهد لطباعة المصحف الشريف:</strong> مواقع متخصصة تعرض نسخًا رقمية من مصحف المدينة النبوية بعدة روايات.</li><li><strong>تطبيق مصحف (آيات):</strong> من جامعة الملك سعود، فيه ترجمات للمعاني وعدة تفاسير وتلاوات، ويتيح اختبار الحفظ.</li></ol></div></div>
+</section>
+</section>
+<section class="unit" id="u2">
+  <div class="unit-head">
+    <div class="unit-badge">2</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة الثانية</div>
+      <h2>سورة الفاتحة</h2>
+    </div>
+    <div class="unit-progress" data-unit="u2"><span class="up-count">0</span>/<span class="up-total">1</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها سبع، وهي أول سورة نزلت كاملة.</p><div class="section-h3">من فضائلها</div><ol class="num-list"><li>نور لم يُؤتَه نبي قبل محمد <span class="saw">ﷺ</span> (رواه مسلم).</li><li>رقية شافية.</li><li>بقراءتها تحصل المناجاة في الصلاة بين العبد وربه، والصلاة التي لا يُقرأ فيها بأم القرآن خِداج غير تمام.</li></ol></div>
+  
+<section class="lesson-section" id="l5" data-unit="u2">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الخامس</div>
+      <h3>تفسير سورة الفاتحة</h3>
+    </div>
+    <button class="done-btn" data-lesson="l5" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد والأحكام</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><p class="body-text">الله وحده المستحق للحمد الكامل، وهو ذو الرحمة العامة بجميع الخلائق في الدنيا، وذو الرحمة الخاصة بعباده المؤمنين في الآخرة، وهو ذو الملك التام يوم القيامة. ويرشد عباده إلى توحيده وإفراده بالعبادة، وطلب العون منه وحده، وسؤاله الهداية إلى الطريق الواضح: طريق الذين أنعم عليهم، لا طريق المغضوب عليهم ولا الضالين.</p></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>الصراط المستقيم</td><td>الطريق الواضح الموصل إلى الله تعالى وإلى جنته</td></tr><tr><td>المغضوب عليهم</td><td>الذين عرفوا الحق ولم يتّبعوه</td></tr><tr><td>الضالين</td><td>الذين تركوا الحق بسبب جهلهم وتفريطهم في طلبه</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد والأحكام</div><ul class="dot-list"><li><strong>الرب</strong> في اللغة: السيد أو المربي أو المالك. إذا أُطلقت قُصد بها الله عز وجل، وإذا أُضيفت انصرفت إلى ما أُضيفت إليه، كرب الأسرة.</li><li><strong>الرحمن والرحيم</strong> اسمان مشتقان من الرحمة: الرحمن ذو الرحمة الواسعة لجميع خلقه في الدنيا، والرحيم ذو الرحمة الخاصة.</li><li><strong><span class="q">﴿اهدنا﴾</span></strong> فعل أمر غرضه الالتماس والدعاء لا حقيقة الأمر؛ لأنه طلب من الأدنى إلى الأعلى.</li><li>سمّى الله يوم القيامة بأسماء عديدة لهوله وعظمته، ومنها في الفاتحة: <strong>يوم الدين</strong>.</li><li><strong>العبادة</strong> تتضمن كمال الذل لله مع كمال الحب.</li><li>جمع الله بين <strong>العبادة والاستعانة</strong>؛ لأنه لا قيام بالعبادة على الوجه الأكمل إلا بمعونة الله.</li><li>قال بعض السلف: الفاتحة سرّ القرآن، وسرّها <span class="q">﴿إياك نعبد وإياك نستعين﴾</span>.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u3">
+  <div class="unit-head">
+    <div class="unit-badge">3</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة الثالثة</div>
+      <h2>سورة يونس</h2>
+    </div>
+    <div class="unit-progress" data-unit="u3"><span class="up-count">0</span>/<span class="up-total">3</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (109)، نزلت بعد سورة الإسراء، ومن أعظم مقاصدها تقرير أصول العقيدة ودفع شُبه المشركين.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>إثبات التوحيد واستحقاق الله وحده للعبادة، وإثبات نبوة محمد <span class="saw">ﷺ</span>.</li><li>إثبات البعث والنشور والحشر والجزاء.</li><li>مواساة النبي <span class="saw">ﷺ</span> بذكر قصص الأنبياء السابقين، والتذكير بما حلّ بالأمم الماضية لما أشركوا وكذّبوا الرسل.</li><li>ذكر اختلاف أحوال الناس يوم القيامة.</li><li>تقرير بعض أسماء الله وصفاته.</li></ol></div>
+  
+<section class="lesson-section" id="l6" data-unit="u3">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس السادس</div>
+      <h3>تفسير الآيات (3–10)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l6" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>الله هو المستحق للعبادة وحده: خلق السماوات والأرض في ستة أيام، واستوى على عرشه، ويدبّر أمر الخلق، ولا يشفع أحد عنده إلا بإذنه.</li><li>إليه مرجع الخلق يوم القيامة؛ يبعثهم ليثيب المؤمنين بالعدل، وللكافرين شراب من ماء يغلي وعذاب موجع.</li><li>من آياته الشمس ضياءً والقمر نورًا، قدّره منازل ليعلم الناس عدد السنين والحساب، ولم يخلق شيئًا عبثًا.</li><li>الناس يوم القيامة قسمان: الغافلون الراضون بالدنيا مأواهم النار، والمؤمنون العاملون للصالحات يهديهم الله إلى جنات النعيم، وآخر دعائهم: الحمد لله رب العالمين.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>وقدّره منازل</td><td>قدّر سير القمر في منازل تختلف كل ليلة، فيختلف ضوؤه قوةً وضعفًا</td></tr><tr><td>حميم</td><td>ماء يغلي</td></tr><tr><td>آخر دعواهم</td><td>خاتمة دعائهم</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>إثبات الشفاعة يوم القيامة لمن أذن الله له، ومنها ما هو خاص بالنبي <span class="saw">ﷺ</span>، ومنها ما هو مأذون فيه لبعض المؤمنين.</li><li>تقرير أسماء وصفات منها: الخالق، والاستواء على العرش، والمبدئ والمعيد، والمدبّر، والرب، والحكمة.</li><li>قول الإمام مالك: الاستواء معلوم، والكيف مجهول، والإيمان به واجب، والسؤال عنه بدعة.</li><li>من دلائل ربوبيته: خلق السماوات والأرض في ستة أيام، وتدبير أمور الخلائق.</li><li>مشروعية تعلّم الحساب وعلم الفلك لتحقيق المصالح الدينية والدنيوية.</li><li>خطورة الركون إلى الدنيا والاغترار بها والغفلة عن آيات الله.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l7" data-unit="u3">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس السابع</div>
+      <h3>تفسير الآيات (26–33)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l7" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>للذين أحسنوا الجنة، وزيادة أعظمها النظر إلى وجه الله الكريم، ولا يغشى وجوههم غبار ولا هوان.</li><li>الذين عملوا السيئات جزاؤهم بمثلها، يغشاهم الذل، ووجوههم مسودّة، وهم خالدون في النار.</li><li>يوم الحشر يُفرَّق بين المشركين وشركائهم فيتبرأ الشركاء منهم، وتعلم كل نفس ما قدّمت.</li><li>يحتجّ الله على المشركين بإقرارهم بتوحيد الربوبية (الرزق، والسمع والأبصار، وإخراج الحي من الميت، وتدبير الأمر) على ما أنكروه من توحيد الألوهية، لكنهم صُرفوا عن الحق بعنادهم واستكبارهم.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>ولا يرهق وجوههم قتر</td><td>لا ينالهم مكروه، ولا تتكدّر وجوههم</td></tr><tr><td>فزيّلنا بينهم</td><td>فرّقنا بينهم</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>إثبات رؤية المؤمنين ربهم في الآخرة: <span class="q">﴿وُجُوهٌ يَوْمَئِذٍ نَّاضِرَةٌ إِلَىٰ رَبِّهَا نَاظِرَةٌ﴾</span>.</li><li>من عبد الله بالإحسان في الدنيا كان جزاؤه النظر إليه في الآخرة، ومن حجبته الذنوب عن معرفة الله في الدنيا حُجب عن رؤيته في الآخرة.</li><li>من فضل الله أنه يضاعف الحسنة، ويجازي على السيئة بمثلها.</li><li>تقرير البعث والجزاء يوم القيامة.</li><li>لا ينفع مجرد التصديق بوجود الله إلا مع العمل الصالح؛ وأعظم ما يُتقرّب به التوحيد، وأعظم ما يُعصى الله به الشرك.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l8" data-unit="u3">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثامن</div>
+      <h3>تفسير الآيات (62–70)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l8" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>أولياء الله لا خوف عليهم ولا هم يحزنون، وصفتاهم: الإيمان والتقوى، ولهم البشرى في الدنيا والآخرة، وذلك هو الفوز العظيم.</li><li>تسلية النبي <span class="saw">ﷺ</span>: لا يحزنك قول أعدائك، فالعزة لله جميعًا.</li><li>لله من في السماوات والأرض، والمشركون لا يتبعون إلا الظن.</li><li>من نعمه: جعل الليل للسكن والنهار مضيئًا لقضاء المصالح.</li><li>نزّه نفسه عن الولد ببرهانين: غناه عن الزوجة والولد، وملكه لكل ما في السماوات والأرض.</li><li>المفترون على الله لا يفلحون، يتمتعون قليلًا ثم مصيرهم العذاب الشديد.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>إن عندكم من سلطان بهذا</td><td>ليس لديكم حجة ولا برهان على ما تزعمونه من الولد لله</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>إكرام الله أولياءه بتعجيل البشارة لهم في الدنيا قبل الآخرة.</li><li>أولياء الله هم الجامعون بين الإيمان والتقوى.</li><li>أعظم ما يدفع خوف المسلم من أعدائه: تعلّق قلبه بالله، واستحضار أن مقاليد الأمور بيده.</li><li>ضلال من زعم أن لله ولدًا.</li><li>الله يُمهل ولا يُهمل: «إن الله ليُملي للظالم حتى إذا أخذه لم يُفلته».</li><li>سمّى الله الحجة سلطانًا لأنها تنقاد لها القلوب؛ فإقناع المخالف بالحجة والبرهان أدعى لقبوله.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u4">
+  <div class="unit-head">
+    <div class="unit-badge">4</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة الرابعة</div>
+      <h2>سورة هود</h2>
+    </div>
+    <div class="unit-progress" data-unit="u4"><span class="up-count">0</span>/<span class="up-total">2</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (123)، نزلت بعد سورة يونس، ومن أهم مقاصدها تثبيت النبي <span class="saw">ﷺ</span> ومواساته.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>تعظيم شأن القرآن الكريم، وإثبات أنه كلام الله المنزل.</li><li>إثبات الحشر والبعث والجزاء يوم القيامة.</li><li>المقارنة بين المؤمنين والمكذّبين، وبيان مآل كل فريق.</li><li>ذكر بعض قصص الأنبياء مع أقوامهم وأحوال الأمم السابقة، وتثبيت النبي <span class="saw">ﷺ</span> ومواساته.</li></ol></div>
+  
+<section class="lesson-section" id="l9" data-unit="u4">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس التاسع</div>
+      <h3>تفسير الآيات (96–108)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l9" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>أرسل الله موسى عليه السلام بالآيات والحجج إلى فرعون وأشراف قومه، فاتبعوا فرعون في ضلاله، فهو قائدهم إلى النار يوم القيامة، وأُتبعوا لعنة في الدنيا والآخرة.</li><li>من القرى الهالكة ما آثارها باقية، ومنها ما زال فلم يبقَ له أثر. ما ظلمهم الله بل ظلموا أنفسهم، ولم تغنِ عنهم آلهتهم شيئًا. وهذه سنة الله في المكذّبين، وفيها عبرة لمن خاف عذاب الآخرة.</li><li>يوم القيامة لا يتكلم أحد إلا بإذن الله، وينقسم الخلق إلى أشقياء في النار (إلا من شاء الله إخراجه من عصاة الموحّدين)، وسعداء في الجنة بعطاء لا ينقطع.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>غير مجذوذ</td><td>غير منقطع</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>الدلالة على الخير من أعظم أسباب تحصيل الأجر، ونشر الشر والدلالة عليه من أعظم أسباب الآثام: «من دعا إلى هدى كان له من الأجر مثل أجور من تبعه...».</li><li>مرتكب الكبيرة من الموحّدين لا يُخلّد في النار، بل أمره إلى الله: إن شاء عذّبه بقدر ذنوبه، وإن شاء غفر له.</li><li><span class="q">﴿فَأَوْرَدَهُمُ النَّارَ﴾</span> جاءت بصيغة الماضي مع أنها ستكون يوم القيامة؛ لتأكيد تحققها.</li><li>من صفات الله التي تقررها الآيات: العدل، والبطش (الانتقام والأخذ القوي الشديد).</li><li>الظلم ظلمات يوم القيامة، وأعظمه ظلم النفس بالشرك والمعصية.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l10" data-unit="u4">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس العاشر</div>
+      <h3>تفسير الآيات (112–123)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l10" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="lesson-pre"><p class="body-text"><strong>سبب النزول:</strong> أصاب رجل ذنبًا فذكر ذلك للنبي <span class="saw">ﷺ</span>، فنزل قوله تعالى: <span class="q">﴿وَأَقِمِ الصَّلَاةَ طَرَفَيِ النَّهَارِ وَزُلَفًا مِّنَ اللَّيْلِ ۚ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ﴾</span>، فقال الرجل: ألي هذه؟ قال: «لمن عمل بها من أمتي».</p></div><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>الأمر بالاستقامة والثبات على الدين دون تجاوز حدود الله، والنهي عن الميل إلى الظالمين والرضا بأفعالهم.</li><li>الأمر بإقامة الصلاة في أول النهار وآخره (الفجر والظهر والعصر) وفي ساعات الليل (المغرب والعشاء وقيام الليل)، وهي من أكبر الحسنات التي تمحو صغائر الذنوب.</li><li>الأمر بالصبر على أذى المشركين وعلى الطاعة، فالله لا يضيع أجر المحسنين.</li><li>أهمية إنكار المنكر، وقد أنجى الله الناهين حين أخذ الظالمين.</li><li>اقتضت حكمة الله اختلاف الناس في أديانهم مع قدرته على جعلهم أمة واحدة.</li><li>قصص الرسل لتثبيت قلب النبي <span class="saw">ﷺ</span>، وفيها حق وموعظة وذكرى للمؤمنين.</li><li>تهديد غير المؤمنين، ولله علم الغيب وإليه المرجع، والأمر بعبادته والتوكل عليه.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>لا تركنوا</td><td>لا تميلوا إلى الظالمين بمداهنة أو مودة</td></tr><tr><td>طرفي النهار</td><td>أول النهار وآخره</td></tr><tr><td>زُلَفًا من الليل</td><td>ساعات الليل</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>وجوب الاستقامة على دين الله عقيدةً وعبادةً وحكمًا وأدبًا، دون غلو أو تفريط، وأمر الله لا تحكمه الأهواء والآراء.</li><li>التحذير من ظلم الآخرين أو المشاركة فيه أو الرضا به، وردّ المظالم من أسباب سلامة المجتمعات.</li><li><span class="q">﴿اعْمَلُوا عَلَىٰ مَكَانَتِكُمْ ... وَانتَظِرُوا﴾</span> بصيغة الأمر، والغرض منه التهديد والوعيد.</li><li>من أجلّ العبادات تعلّق القلب بالله والاعتماد عليه في قضاء الحوائج وتفريج الكرب.</li><li>الصلاة مما يكفّر الله به الصغائر، أما الكبائر فلا بد لها من التوبة الصادقة.</li><li>الأمر بالمعروف والنهي عن المنكر من شعائر الإسلام الظاهرة، وسبب لصلاح الفرد والمجتمع.</li><li>الجن كالإنس، منهم المسلمون وغير المسلمين، وهم في الآخرة فريق في الجنة وفريق في السعير.</li><li>جاء الأمر بالصلاة بعد الاستقامة لأنها أعظم العبادات بعدها، ثم بالصبر لما فيهما من مشقة، ثم بالأمر بالمعروف والنهي عن المنكر لأن الصبر عليه في الذروة العليا.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u5">
+  <div class="unit-head">
+    <div class="unit-badge">5</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة الخامسة</div>
+      <h2>سورة يوسف</h2>
+    </div>
+    <div class="unit-progress" data-unit="u5"><span class="up-count">0</span>/<span class="up-total">2</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (111)، نزلت بعد سورة هود. سُمّيت بذلك لأن معظمها يتحدث عن قصة يوسف عليه السلام، ولم تُذكر قصته في غيرها، وهي أطول قصة في القرآن.</p></div>
+  
+<section class="lesson-section" id="l11" data-unit="u5">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الحادي عشر</div>
+      <h3>تفسير الآيات (46–57)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l11" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>رأى ملك مصر رؤيا أفزعته: سبع بقرات سمان يأكلهن سبع عجاف، وسبع سنبلات خضر وأُخر يابسات. فتذكّر صاحبُ يوسف في السجن تميّزه في تأويل الرؤى، فذهب إليه يسأله.</li><li>أوّلها يوسف بسبع سنين خصب متتاليات، ما حُصد فيها يُترك في سنبله إلا قليلًا للأكل، ثم سبع سنين جدب يُؤكل فيها ما ادُّخر، ثم عام خير يغاث فيه الناس ويعصرون الثمار.</li><li>طلب الملك إخراج يوسف، فرفض الخروج حتى تظهر براءته، فسأل الملك النسوة فنفين عنه السوء، واعترفت امرأة العزيز بأنها هي التي راودته.</li><li>استخلصه الملك لنفسه وجعله ذا مكانة وأمانة، فطلب يوسف أن يتولى خزائن مصر لأنه حفيظ عليم، فمكّن الله له في الأرض بعد الضيق والسجن، وأجر الآخرة خير للمؤمنين المتقين.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>دأبًا</td><td>متتاليات</td></tr><tr><td>مكين</td><td>ذو مكانة</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>الرؤيا الصادقة من الله، وتأويلها نوع من الإفتاء، فيحذر المسلم من تأويلها دون علم أو بصيرة.</li><li>من آداب سؤال أهل العلم التأدب معهم وتوقيرهم، ويرشد المسؤولُ السائلَ إلى ما ينفعه ولا يكتفي بمجرد الإجابة.</li><li>لا تعارض بين التوكل على الله والأخذ بالأسباب، بل تركها قدح في الشرع والعقل.</li><li>من ترك شيئًا لله عوّضه الله خيرًا منه: اختار يوسف السجن على الفاحشة فأعزّه الله بالتمكين.</li><li>الولاية والقيادة لها ركنان: القوة والأمانة.</li><li>جواز طلب الولاية لمن وثق في قدرته على القيام بحقوقها وعرف من نفسه الكفاءة والأمانة.</li><li>السنة تطلق على وقت الشدة، والعام يطلق على وقت الرخاء.</li><li>لم يستشفع يوسف بجماله ونسبه، بل بعلمه: <span class="q">﴿إِنِّي حَفِيظٌ عَلِيمٌ﴾</span>، وفي هذا بيان لفضل العلم.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l12" data-unit="u5">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثاني عشر</div>
+      <h3>تفسير الآيات (102–111)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l12" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>ما قصّه الله من خبر يوسف غيب أوحاه إلى نبيه <span class="saw">ﷺ</span>، ولم يكن حاضرًا مع إخوته حين تآمروا عليه.</li><li>أكثر الناس لا يؤمنون مهما حرص النبي <span class="saw">ﷺ</span> على هدايتهم، مع أنه لا يأخذ عليها أجرًا، ويمرّون بآيات الله معرضين.</li><li>طريق النبي <span class="saw">ﷺ</span> ومن اتبعه: الدعوة إلى توحيد الله على علم ويقين وبرهان، وتنزيه الله عن الشرك.</li><li>الرسل رجال من أهل المدن يوحى إليهم. وقد يتأخر النصر حتى ييأس الرسل من إيمان قومهم، ثم يأتي نصر الله فينجّي المؤمنين ولا يُردّ بأسه عن المجرمين.</li><li>في قصص الأنبياء عبرة لأصحاب العقول السليمة، والقرآن ليس حديثًا مكذوبًا، بل يصدّق ما قبله من الكتب، وفيه تفصيل كل شيء، وهدى ورحمة للمؤمنين.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>استيأس الرسل</td><td>يئسوا من إيمان أقوامهم</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>اختصاص الله بعلم الغيب، فلا يعلمه ملك مقرّب ولا نبي مرسل إلا ما أطلعه الله عليه.</li><li>الهداية نعمة يصطفي الله لها من يشاء، فيلحّ المسلم في طلبها والثبات عليها.</li><li><span class="q">﴿وَمَا يُؤْمِنُ أَكْثَرُهُم بِاللَّهِ إِلَّا وَهُم مُّشْرِكُونَ﴾</span> دليل على أن توحيد الربوبية لا ينفع صاحبه ما لم يكن معه توحيد الألوهية، وفيها تنبيه إلى خطورة الشرك وخفاء بعض صوره كالرياء.</li><li>الأمن من مكر الله كبيرة من كبائر الذنوب.</li><li>الدعوة إلى الله طريق الأنبياء وأتباعهم، وأولى ما يُدعى إليه التوحيد والتحذير من الشرك.</li><li>فضيلة الصبر وحسن الظن بالله ولو تأخر المطلوب، فمع العسر يسر.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u6">
+  <div class="unit-head">
+    <div class="unit-badge">6</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة السادسة</div>
+      <h2>سورة الرعد</h2>
+    </div>
+    <div class="unit-progress" data-unit="u6"><span class="up-count">0</span>/<span class="up-total">2</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> اختلف أهل العلم هل هي مكية أو مدنية، وآياتها (43)، نزلت بعد سورة محمد.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>تقرير الوحي، وأن القرآن حق منزل من عند الله.</li><li>بيان كمال قدرة الله وعظيم سلطانه وحكمته وتدبيره.</li><li>تقرير البعث بعد الموت.</li><li>الاستدلال بتوحيد الربوبية على توحيد الألوهية وإخلاص العبادة لله.</li><li>بيان صفات السعداء وصفات الأشقياء.</li></ol></div>
+  
+<section class="lesson-section" id="l13" data-unit="u6">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثالث عشر</div>
+      <h3>تفسير الآيات (8–15)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l13" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>عموم علم الله وإحاطته: يعلم ما تحمل كل أنثى وما تنقصه الأرحام وما تزيده، وكل شيء عنده بمقدار، ويستوي في علمه السر والجهر، وللعبد ملائكة يحفظونه بأمر الله.</li><li>لا يغيّر الله نعمة أنعمها على قوم حتى يغيّروا أحوالهم من الطاعة إلى المعصية، وإذا أراد بهم بلاء فلا مفرّ منه.</li><li>من مظاهر قدرته: البرق خوفًا وطمعًا، والسحاب الثقال، وتسبيح الرعد والملائكة، والصواعق.</li><li>له وحده دعوة التوحيد، والآلهة من دونه لا تجيب داعيها، كالعطشان يمدّ يده إلى الماء في قعر البئر ولا يصل إليه.</li><li>يسجد له من في السماوات والأرض: المؤمنون طوعًا والمشركون كرهًا، وتسجد له ظلال المخلوقات أول النهار وآخره.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>ما تغيض الأرحام</td><td>ما تنقصه الأرحام بهلاك الحمل أو تضاؤله</td></tr><tr><td>الغدو</td><td>أول النهار</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>سعة علم الله وإحاطته بالظاهر والباطن والماضي والحاضر والمستقبل.</li><li>الإيمان بالملائكة ركن من أركان الإيمان: التصديق بوجودهم، وأنهم عباد لا يعصون الله، والإيمان بمن عرفنا اسمه وبما علمنا من أعمالهم.</li><li>الذنوب سبب لزوال النعم، وما حُفظت النعم بمثل طاعة الله، وشكرها يكون بالقلب واللسان والجوارح.</li><li>التسبيح من الأذكار العظيمة، أثبته الله للرعد والملائكة، وهو ثابت لكل المخلوقات.</li><li>الصواعق والزلازل والبراكين والفيضانات ظواهر إلهية تحدث بأمر الله، قد تكون عقوبات لقوم، وابتلاءً وتمحيصًا لآخرين.</li><li><span class="q">﴿لَهُ دَعْوَةُ الْحَقِّ﴾</span>: دعوة الحق هي دعوة التوحيد، والحق واحد لا يتعدد، وهو دين الإسلام.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l14" data-unit="u6">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الرابع عشر</div>
+      <h3>تفسير الآيات (19–29)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l14" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>لا يستوي من يؤمن بالحق ومن عميت بصيرته، ولا يتّعظ بالقرآن إلا أصحاب العقول السليمة.</li><li>من صفات المؤمنين: الوفاء بالعهود، وصلة ما أمر الله به أن يوصل، وخشية الله، والصبر، والمحافظة على الصلاة، والإنفاق سرًا وعلانية، ومقابلة الإساءة بالإحسان. وعاقبتهم دخول الجنة مع الصالحين من أهليهم، وتدخل عليهم الملائكة من كل باب.</li><li>الأشقياء على خلاف تلك الصفات، ومصيرهم سوء المستقر.</li><li>يوسّع الله الرزق ويضيّقه بحكمته، ولا مقارنة بين نعيم الدنيا الزائل ونعيم الجنة المقيم.</li><li>الهداية والإضلال بيد الله، والمستحقون للهداية الذين آمنوا وتطمئن قلوبهم بذكر الله وعملوا الصالحات، ولهم حال طيبة ومرجع حسن.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>جنات عدن</td><td>جنات إقامة دائمة</td></tr><tr><td>حسن مآب</td><td>العاقبة الحسنة وهي الجنة</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>العمى الحقيقي عمى البصيرة لا عمى البصر، وأعظم أسباب تحصيل البصيرة تقوى الله.</li><li>الخوف من الله وخشيته عبادة جليلة، وأظهر آثارها المسارعة إلى ما يحبه الله والبعد عما يغضبه.</li><li>أفرد الله الصلاة والزكاة بالذكر مع دخولهما في الصبر ابتغاء وجهه؛ تنبيهًا على أنهما أشرف العبادات، وهما العبادة البدنية والمالية.</li><li>مشروعية تهنئة المسلم بما وهبه الله من نعمة أو دفع عنه من مصيبة.</li><li>صلة الرحم سبب لرضوان الله وطول العمر وسعة الرزق.</li><li>الرزق مفهوم واسع: مال أو صحة أو زوجة صالحة أو ولد مبارك أو توفيق أو بركة، واليقين بأنه بيد الله يورث الطمأنينة والرضا.</li><li>من أعظم الأعمال أجرًا وأيسرها جهدًا ذكر الله، وأعظم الذكر تلاوة القرآن ومدارسته.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u7">
+  <div class="unit-head">
+    <div class="unit-badge">7</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة السابعة</div>
+      <h2>سورة إبراهيم</h2>
+    </div>
+    <div class="unit-progress" data-unit="u7"><span class="up-count">0</span>/<span class="up-total">2</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (52)، ومن أهم مقاصدها تذكير الناس بنعم الله عليهم، وحثّهم على شكرها، وتحذيرهم من جحودها وكفرها.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>تقرير قضايا العقيدة: الوحي، والرسالة، والتوحيد، والبعث، والحساب، والجزاء.</li><li>أخبار بعض الرسل ومحاوراتهم لأقوامهم، ووظائف الرسل: التبليغ والإنذار والنصح والتبيين.</li><li>كثرة نعم الله على الناس، وأنها تزداد بالشكر، وأكثر الناس يقابلونها بالجحود والنكران.</li><li>التحذير والوعيد، وتصوير بعض مشاهد القيامة وما فيها من حساب وجزاء وعذاب.</li></ol></div>
+  
+<section class="lesson-section" id="l15" data-unit="u7">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الخامس عشر</div>
+      <h3>تفسير الآيات (24–31)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l15" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>شبّه الله كلمة التوحيد (لا إله إلا الله) في قلب المؤمن بشجرة طيبة جذورها ثابتة وفروعها في السماء، تعطي ثمرها كل وقت؛ فتظهر آثارها عملًا طيبًا وقولًا حسنًا وأخلاقًا رضيّة.</li><li>الكلمة الخبيثة التي تُخرج المرء من دين الله كشجرة كريهة اقتُلعت لا ثبات لها ولا خير فيها.</li><li>يثبّت الله المؤمنين بالقول الثابت في الدنيا عند الشبهات والشهوات، وعند الموت، وعند سؤال الملكين في القبر، وهو شهادة أن لا إله إلا الله وأن محمدًا رسول الله.</li><li>المكذبون من قريش بدّلوا نعمة الله كفرًا وأنزلوا أتباعهم دار الهلاك جهنم، ويُهدَّدون: تمتّعوا فإن مصيركم إلى النار.</li><li>أمر المؤمنين بإقامة الصلاة والإنفاق سرًا وعلانية قبل يوم لا بيع فيه ولا خلال.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>كلمة طيبة</td><td>كلمة التوحيد: لا إله إلا الله</td></tr><tr><td>اجتُثّت</td><td>اقتُلعت</td></tr><tr><td>دار البوار</td><td>دار الهلاك، وهي جهنم</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>فضل كلمة التوحيد: مفتاح الجنة، وموجبة للفوز بشفاعة النبي <span class="saw">ﷺ</span>.</li><li>الثبات على الدين سعادة ونجاة، ويسأل المسلم الله الثبات ولا يغتر بعمله، وكان أكثر دعاء النبي <span class="saw">ﷺ</span>: «يا مقلّب القلوب ثبّت قلبي على دينك».</li><li>إثبات فتنة القبر وعذابه ونعيمه، فهو أول منازل الآخرة، ويُستعاذ من عذابه بعد التشهد الأخير.</li><li>من أعظم الأعمال أثرًا يوم القيامة الصلاة والصدقة، وقد اقترن الأمر بالزكاة والإنفاق بالأمر بالصلاة في (28) موضعًا في القرآن.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l16" data-unit="u7">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس السادس عشر</div>
+      <h3>تفسير الآيات (42–52)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l16" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>الله ليس غافلًا عما يعمل الظالمون، بل يُمهل ولا يُهمل، ويؤخرهم إلى يوم ترتفع فيه الأبصار من شدة الهول، يخرجون مسرعين رافعي رؤوسهم وقلوبهم خاوية من الفزع.</li><li>يطلب الظالمون يوم القيامة الإمهال والعودة إلى الدنيا، فيوبّخون بأنهم أقسموا ألا بعث، وقد سكنوا مساكن الظالمين ورأوا ما أصابهم.</li><li>الله لا يُخلف رسله وعده بالنصر، وفي يوم القيامة تُبدّل الأرض والسماوات، ويُقيّد المجرمون بالسلاسل، وتُطلى أجسادهم بالقطران.</li><li>القرآن بلاغ للناس ليُنذروا به، وليعلموا أن الله هو الإله الواحد، وليتذكّر أصحاب العقول السليمة.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>مهطعين</td><td>مسرعين إلى أرض المحشر</td></tr><tr><td>مقرّنين في الأصفاد</td><td>مقيّدين، قد قُرنت أيديهم وأرجلهم بالسلاسل</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>عذاب الكفار والمنافقين حسّي يقع على أجسادهم، ونفسي من الغم والهم والحزن والندامة، يبدأ منذ قبض الروح.</li><li>أهل النار يطلبون العودة إلى الدنيا ليتوبوا ويؤمنوا، فيوبّخهم الله ويقرّعهم.</li><li>قدرة الله أعظم من أي مكر، وهو مُعِزّ دينه وناصر جنده.</li><li><span class="q">﴿وَتَرَى الْمُجْرِمِينَ﴾</span> بصيغة المضارع مع أنها مشهد مستقبل؛ لاستحضار الصورة وتأكيد حدوثها والدلالة على استمراره.</li><li>كفاية القرآن في البلاغ والإنذار وقيام الحجة على الناس.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u8">
+  <div class="unit-head">
+    <div class="unit-badge">8</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة الثامنة</div>
+      <h2>سورة الحجر</h2>
+    </div>
+    <div class="unit-progress" data-unit="u8"><span class="up-count">0</span>/<span class="up-total">2</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (99)، نزلت بعد سورة يوسف، ومن أهم مقاصدها تثبيت المؤمنين.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>إبراز حقيقة المكذبين بهذا الدين، ودوافعهم الأساسية للتكذيب.</li><li>سنة الله التي لا تتغير في الرسالة والرسل وأقوامهم، والمصير المخيف الذي ينتظر المكذبين.</li><li>أدلة وحدانية الله وقدرته في الكون، والتذكير بنعمه على جميع خلقه.</li><li>قصة خلق آدم عليه السلام، وسجود الملائكة له، وما كان بينه وبين إبليس.</li><li>جوانب من قصص إبراهيم ولوط وشعيب وصالح عليهم السلام، والتنبيه على مصارع الغابرين.</li><li>مواساة النبي <span class="saw">ﷺ</span> وتوجيهه، وتوجيه الدعاة من بعده نحو معاندة المكذبين واستهزائهم.</li></ol></div>
+  
+<section class="lesson-section" id="l17" data-unit="u8">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس السابع عشر</div>
+      <h3>تفسير الآيات (28–50)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l17" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>أخبر الله الملائكة أنه خالق آدم من طين يابس أسود متغير، وأمرهم بالسجود له سجود تكريم وتحية لا سجود عبادة، فسجدوا إلا إبليس امتنع تكبرًا وحسدًا.</li><li>طرده الله من الجنة وأحلّ عليه اللعنة، فطلب الإمهال إلى يوم البعث فأُجيب، وتوعّد بإغواء بني آدم إلا المخلَصين، فلا سلطان له عليهم، وإنما سلطانه على من اتبعه من الغاوين، ومصيرهم جهنم.</li><li>أعدّ الله للمتقين جنات وعيونًا، سالمين آمنين، نُزع ما في قلوبهم من غِلّ، إخوانًا على سرر متقابلين، لا يمسهم تعب ولا يخرجون منها.</li><li>الله هو الغفور الرحيم للتائبين، وعذابه هو العذاب الأليم لمن يستحقه.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>صلصال</td><td>طين يابس له صلصلة وصوت</td></tr><tr><td>حمأ مسنون</td><td>طين متغير لونه وريحه من طول مكثه</td></tr><tr><td>رجيم</td><td>مطرود مُبعد من كل خير</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>كرّم الله آدم بأن خلقه بيديه ونفخ فيه من روحه وأسجد له ملائكته، وفي ذلك تكريم لبنيه من بعده.</li><li>خطورة معاصي القلوب كالكبر والحسد؛ فأول ذنب عُصي الله به في السماء الكبر، وفي الأرض الحسد.</li><li>اقتضت حكمة الله دوام الصراع بين الحق والباطل، مما يتطلب مراقبة الله وتهذيب النفس ومحاسبتها.</li><li>مهمة إبليس إغواء الناس، فقد جعله الله عدوًا لآدم وبنيه، فيحذر العاقل من خطواته.</li><li>الشيطان لا يسيطر إلا على من كان مائلًا للغواية، أما من جاهد نفسه فلا سبيل له إليه.</li><li>الاحتجاج بالقدر على الأخطاء لا يجوز كما فعل إبليس، أما الاعتراف بالخطأ وطلب المغفرة كما فعل آدم فهدى ورشد.</li><li>للجنة ثمانية أبواب، وللنار سبعة أبواب.</li><li>يتردد قلب المؤمن بين الرجاء والخوف؛ فالرجاء يدفعه لعمل الصالحات، والخوف لترك المحرمات.</li><li><span class="q">﴿وَمَا هُم مِّنْهَا بِمُخْرَجِينَ﴾</span> دخلت الباء لتأكيد انتفاء الإخراج من الجنة.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l18" data-unit="u8">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثامن عشر</div>
+      <h3>تفسير الآيات (85–99)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l18" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>خلق الله السماوات والأرض لحكم عظيمة، ويوم القيامة آتٍ لا محالة، ويوصي نبيه <span class="saw">ﷺ</span> بالصفح الجميل عن المشركين.</li><li>امتنّ الله على نبيه بالفاتحة، وهي سبع آيات تُثنّى وتعاد في كل ركعة، وبالقرآن العظيم.</li><li>أوصاه ألا يتطلع إلى ما متّع به المشركين، ولا يحزن على عدم إيمانهم، وأن يتواضع للمؤمنين، وأن ينذر المشركين الذين قسّموا القرآن فقالوا: سحر، وكهانة.</li><li>يُقسم الله أنه سيحاسبهم على أعمالهم، ويأمر نبيه بالجهر بالدعوة والإعراض عن المشركين، فقد كفاه المستهزئين.</li><li>يعلم الله ما يصيب نبيه من ضيق الصدر، ويأمره بالتسبيح والصلاة والمداومة على العبادة حتى يأتيه الموت.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>سبعًا من المثاني</td><td>سورة الفاتحة، سبع آيات تُثنّى وتعاد في كل ركعة</td></tr><tr><td>اخفض جناحك</td><td>تواضع للمؤمنين وارفق بهم</td></tr><tr><td>المقتسمين</td><td>المتحالفين الذين تحالفوا على مخالفة الأنبياء وتكذيبهم وإيذائهم</td></tr><tr><td>اليقين</td><td>الموت</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>كل ما في هذا الكون أبدعه الخالق لحكم عظيمة، لا عبثًا ولا باطلًا.</li><li>من أجلّ العبادات القلبية القناعة والرضا بما قسم الله، وأعظم النعم نعمة الإسلام.</li><li>فضل القرآن، وأعظم سوره الفاتحة، ومن امتلأ قلبه بالقرآن قلّ قدر الدنيا في قلبه.</li><li>التواضع للمؤمنين رفعة في الدنيا والآخرة: «وما تواضع أحد لله إلا رفعه الله».</li><li>الصلاة والتسبيح دواء للهم والغم.</li><li><span class="q">﴿لَا تَمُدَّنَّ عَيْنَيْكَ﴾</span> ولم يقل: لا تنظرن؛ لأن مدّ البصر يدفع إليه الحرص والتطلع.</li><li>الهجر الجميل: هجر بلا أذى، والصفح الجميل: صفح بلا عتاب، والصبر الجميل: صبر بلا شكوى.</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u9">
+  <div class="unit-head">
+    <div class="unit-badge">9</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة التاسعة</div>
+      <h2>سورة النحل</h2>
+    </div>
+    <div class="unit-progress" data-unit="u9"><span class="up-count">0</span>/<span class="up-total">3</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (128)، سُميت بهذا الاسم لورود قصة النحل فيها، وتسمى أيضًا سورة النِّعَم لما ذكر الله فيها من النعم.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>توضيح مسائل العقيدة الكبرى: الألوهية، والوحي، والبعث، وإقامة الأدلة عليها.</li><li>بيان عجز المعبودات الباطلة، وأنها لا تنفع ولا تضر، وإقامة الحجة على المشركين.</li><li>عرض مواقف المتقين ومآلهم، ومواقف المستكبرين ومآلهم.</li><li>استعراض بعض النعم التي أنعم الله بها على عباده، وبيان خطورة جحودها ونكرانها.</li></ol></div>
+  
+<section class="lesson-section" id="l19" data-unit="u9">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس التاسع عشر</div>
+      <h3>تفسير الآيات (10–18)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l19" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>يمتنّ الله على عباده بإنزال المطر: منه شراب، ومنه شجر ترعى فيه الأنعام، وينبت به الزرع والثمار.</li><li>سخّر لهم الليل والنهار والشمس والقمر والنجوم، وما بثّ في الأرض من دواب وثمار مختلفة الألوان، وفي ذلك دلائل لقوم يعقلون.</li><li>سخّر البحر ليأكلوا منه سمكًا طريًا، ويستخرجوا منه حلية، وتجري فيه السفن في أسفارهم وتجاراتهم.</li><li>جعل في الأرض جبالًا تثبّتها، وأنهارًا وطرقًا، وعلامات يُهتدى بها نهارًا، والنجوم للاهتداء ليلًا.</li><li>يقرر استحقاقه للعبادة وحده: أفمن يخلق كمن لا يخلق؟ ونعم الله لا تُحصى، ومع ذلك يرضى باليسير من الشكر.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>حلية</td><td>ما يُتزيّن به من اللآلئ والجواهر</td></tr><tr><td>رواسي</td><td>الجبال الراسيات المثبِّتات للأرض</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>عِظَم فضل الله على عباده، وتعدد نعمه عليهم في كل جانب من جوانب الخلق.</li><li>النعم في السماء والبر والبحر تدل على وحدانية الخالق وتفرده بالملك والخلق والتدبير، واستحقاقه للشكر والعبادة وحده.</li><li>شرف الأطعمة المباحة التي ورد ذكرها في القرآن، وفي ذلك إشارة إلى بركتها، وتُتناول بقدر حاجة الجسم.</li><li>من أشرف وظائف العقل التفكر في خلق الله والتأمل في بديع صنعه واستشعار عظيم فضله.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l20" data-unit="u9">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس العشرون</div>
+      <h3>تفسير الآيات (112–117)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l20" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>مثل القرية الآمنة المطمئنة التي جحدت نعم الله وأشركت به، فبدّل الله حالها إلى الجوع والخوف بسبب تكذيبها للرسول.</li><li>إباحة الأكل من الطيبات، والأمر بشكر النعم بالاعتراف بها وصرفها في طاعة الله.</li><li>من المحرمات: الميتة، والدم المسفوح، ولحم الخنزير، وما ذُبح لغير الله، ويُستثنى المضطر بلا تجاوز لحد الضرورة.</li><li>النهي عن القول على الله بغير علم كالفتيا والتحليل والتحريم دون دليل، فمن فعل ذلك خاب وخسر.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>أُهلّ لغير الله به</td><td>ما ذُبح قربانًا لغير الله</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>خطورة نكران نعم الله وتكذيب الرسول <span class="saw">ﷺ</span>، ومن أعظم النعم بعثة النبي <span class="saw">ﷺ</span>.</li><li>لكفر النعمة جزاء دنيوي عاجل وعذاب الآخرة أشد وأبقى، فالنعم تزول وتُستبدل بضدها.</li><li>قدّم الأمن على الطمأنينة لأن الطمأنينة لا تحصل دون أمن.</li><li>تحريم لحم الخنزير وشحمه وعظامه وكل ما فيه شيء من مكوناته، وخُص اللحم بالذكر على سبيل التغليب.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l21" data-unit="u9">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الحادي والعشرون</div>
+      <h3>تفسير الآيات (120–128)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l21" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>كان إبراهيم عليه السلام إمامًا يُقتدى به، مقبلًا على الله، مائلًا عن الشرك، شاكرًا لنعمه، اجتباه الله وهداه، وآتاه في الدنيا حسنة وفي الآخرة من الصالحين.</li><li>أمر الله نبيه <span class="saw">ﷺ</span> باتباع ملة إبراهيم الحنيفية السمحة الخالية من الشرك.</li><li>جُعل تعظيم يوم السبت لليهود، والله يحكم بين المختلفين يوم القيامة.</li><li>الأمر بالدعوة بالحكمة والموعظة الحسنة والمجادلة بالتي هي أحسن، والله أعلم بالضالين والمهتدين.</li><li>من اعتُدي عليه لا يتجاوز في العقوبة، والعفو والصبر أعظم أجرًا، ولا صبر إلا بإعانة الله، والله مع الذين اتقوا والمحسنين.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>أُمّة</td><td>إمامًا يُقتدى به</td></tr><tr><td>حنيفًا</td><td>القائم بالتوحيد، المتجنّب للشرك</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>فضل إبراهيم عليه السلام: خليل الله، ورافع قواعد الكعبة، وأول من يُكسى يوم القيامة، وأشبه الناس خَلقًا بالنبي <span class="saw">ﷺ</span>.</li><li>كان إبراهيم على الحنيفية السمحة، وهي دين الإسلام، لا على ملة اليهود أو النصارى أو المشركين.</li><li><span class="q">﴿وَلَمْ يَكُ مِنَ الْمُشْرِكِينَ﴾</span> ولم يقل: ولم يكن؛ لنفي الشرك عنه على أبلغ وجه.</li><li>من أجلّ مقامات العبودية شكر الله، وهو سجية الأنبياء والصالحين.</li><li>الدعوة إلى الله على ثلاثة مستويات: الحكمة، ثم الموعظة الحسنة، ثم الجدال بالتي هي أحسن.</li><li>جواز اقتصاص ولي الأمر للمظلوم بالعدل، ولا يجوز للمسلم الافتئات على السلطان بالاقتصاص بنفسه.</li><li>علو مرتبة الصفح والعفو، والوصول إليها يحتاج إلى صبر وتوفيق من الله.</li><li>معية الله نوعان: عامة لكل الخلائق (العلم والإحاطة والتدبير)، وخاصة بالمؤمنين (النصر والتأييد والإعانة).</li></ul></div></div></div>
+</section>
+</section>
+<section class="unit" id="u10">
+  <div class="unit-head">
+    <div class="unit-badge">10</div>
+    <div class="unit-head-text">
+      <div class="unit-label">الوحدة العاشرة</div>
+      <h2>سورة الإسراء</h2>
+    </div>
+    <div class="unit-progress" data-unit="u10"><span class="up-count">0</span>/<span class="up-total">4</span></div>
+  </div>
+  <div class="surah-card"><p class="body-text"><strong>التعريف بالسورة:</strong> مكية، وآياتها (111)، نزلت بعد سورة القصص. سُميت بذلك لأنها ذكرت حادثة الإسراء بالنبي <span class="saw">ﷺ</span> من المسجد الحرام إلى المسجد الأقصى، وتسمى أيضًا سورة بني إسرائيل لما ذكر الله فيها من أحوالهم.</p><div class="section-h3">أبرز موضوعاتها</div><ol class="num-list"><li>الأمر بالتوحيد والنهي عن الشرك، والرد على ادعاءات المشركين الباطلة.</li><li>بيان قدرة الله وعظمته في مخلوقاته، وإثبات تفرده واستحقاقه للعبادة دون سواه.</li><li>بيان شيء من الواجبات والمنهيات في العبادات والمعاملات والأخلاق.</li><li>بيان تعنت الكفار مع النبي <span class="saw">ﷺ</span> ومحاولة فتنته، وتوجيهه إلى كيفية الرد عليهم.</li><li>بيان فضل القرآن وهدايته وعظيم أثره وإعجازه.</li></ol></div>
+  
+<section class="lesson-section" id="l22" data-unit="u10">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثاني والعشرون</div>
+      <h3>تفسير الآيات (23–30)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l22" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>أمر الله وأوجب عبادته وحده، والإحسان إلى الوالدين خصوصًا عند الكبر: فلا يُقال لهما ولو «أف»، ولا يُزجران، ويُقال لهما قول كريم، ويُخفض لهما جناح الذل من الرحمة، ويُدعى لهما.</li><li>الله أعلم بما في النفوس، فمن قصد البر وتاب مما فرّط فيه فإن الله غفور للأوّابين.</li><li>الأمر بإيتاء ذوي القربى والمساكين وابن السبيل حقوقهم، والنهي عن التبذير، فالمبذرون إخوان الشياطين.</li><li>إن لم يقدر على إعطائهم فليقل لهم قولًا ميسورًا، كالوعد الجميل والدعاء.</li><li>الأمر بالتوسط في الإنفاق بين البخل والإسراف، والرزق بيد الله يبسطه ويقدره بحكمته.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>قضى</td><td>أمر وأوجب</td></tr><tr><td>يَقدِر</td><td>يُضيّق الرزق</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>أهم واجب على المكلف وأعظم فريضة عليه إفراد الله بالعبادة، وهو الغاية من إرسال الرسل.</li><li>تعظيم شأن بر الوالدين، وقد قرن الله حقهما بحقه في ثلاثة مواضع، وجعل عقوقهما من أكبر الكبائر.</li><li>البر أوسع من مجرد الطاعة، ويشمل إيصال كل خير إليهما ودفع كل شر عنهما.</li><li><span class="q">﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾</span> جاء لفظ «إحسانًا» منكّرًا للتعظيم، أي إحسانًا عظيمًا كاملًا.</li><li>الإحسان بالقول لا يقل أثرًا عن الإحسان بالفعل.</li><li>من أحسن إليك صغيرًا من غير والديك فله حق عليك في الإحسان والدعاء.</li><li>الإسلام دين الوسطية والاعتدال في كل جوانبه، لا في الإنفاق فحسب.</li><li>الرزق قليله وكثيره بيد الله، ولن تموت نفس حتى تستوفي رزقها.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l23" data-unit="u10">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الثالث والعشرون</div>
+      <h3>تفسير الآيات (31–39)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l23" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>النهي عن قتل الأولاد خشية الفقر، فالله يرزقهم وآباءهم.</li><li>النهي عن الاقتراب من الزنا ومقدماته، وعن قتل النفس المحرمة إلا بالحق، وجعل الله لولي المقتول سلطة القصاص أو الدية أو العفو دون الإسراف في القتل.</li><li>النهي عن مال اليتيم إلا بما فيه مصلحته حتى يبلغ أشده، والأمر بالوفاء بالعهد، وإيفاء الكيل والوزن بالميزان السوي.</li><li>النهي عن اتباع الظن، فالسمع والبصر والفؤاد كلها مسؤولة، والنهي عن المشي في الأرض تكبرًا.</li><li>هذه الأوامر والنواهي من الحكمة التي أوحاها الله، والتحذير من الشرك.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>القسطاس المستقيم</td><td>الميزان السوي الذي لا غش فيه</td></tr><tr><td>مدحورًا</td><td>مطرودًا عن كل خير</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>قتل الأولاد خوف الفقر يتضمن ذنبين: إزهاق النفس، وسوء الظن بالله.</li><li>الزنا من أعظم الفواحش، ولذا حُرّم الاقتراب من أسبابه ودواعيه.</li><li>تحريم الاعتداء على النفس المعصومة، ومنها دم الذمي والمعاهد والمستأمن.</li><li>إصدار الأحكام وتنفيذها راجع إلى الجهات القضائية المختصة، وليس للأفراد.</li><li><span class="q">﴿وَلَا تَقْرَبُوا﴾</span> في الزنا ومال اليتيم للمبالغة في النهي؛ لقوة دوافع النفس إليهما.</li><li>حرص الإسلام على حماية حقوق الأيتام.</li><li>تحريم الغش بكل صوره، وأداء الحقوق باب من أبواب الرزق.</li><li>الحذر من إصدار الأحكام أو نقل الأخبار دون تثبت، وحفظ الجوارح فهي مسؤولة يوم القيامة.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l24" data-unit="u10">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الرابع والعشرون</div>
+      <h3>تفسير الآيات (78–87)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l24" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="lesson-pre"><p class="body-text"><strong>سبب النزول:</strong> سأل نفر من اليهود النبي <span class="saw">ﷺ</span> عن الروح، فسكت حتى نزل الوحي: <span class="q">﴿وَيَسْأَلُونَكَ عَنِ الرُّوحِ ۖ قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا﴾</span>.</p></div><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>الأمر بإقامة الصلاة من زوال الشمس إلى ظلمة الليل (الظهر والعصر والمغرب والعشاء)، وصلاة الفجر التي تشهدها ملائكة الليل والنهار.</li><li>الأمر بقيام الليل زيادة للنبي <span class="saw">ﷺ</span>؛ لينزله الله المقام المحمود، وهو الشفاعة العظمى.</li><li>يدعو ربه أن يجعل مداخله ومخارجه في طاعته، وأن يجعل له سلطانًا نصيرًا، وجاء الحق وزهق الباطل.</li><li>القرآن شفاء من أمراض القلوب ورحمة للمؤمنين، ولا يزيد الظالمين إلا خسارًا.</li><li>حال الغافلين: إذا أُنعم عليهم أعرضوا، وإذا مسهم الشر يئسوا، وكلٌّ يعمل على ما يناسبه.</li><li>الروح من المخلوقات التي استأثر الله بعلمها، والقرآن نعمة وفضل من الله.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>غسق الليل</td><td>ظلمة الليل</td></tr><tr><td>نأى بجانبه</td><td>ابتعد عن منهج الله تكبرًا وإعراضًا</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>تعظيم أمر الصلاة، فهي الركن الثاني، وأول ما يُحاسَب عنه العبد يوم القيامة.</li><li>كلمة «عسى» إذا جاءت من الله فهي واجبة ومتحققة يقينًا، عدا موضع واحد في سورة التحريم.</li><li>لصلاة الفجر شأن عظيم: «من صلى صلاة الصبح فهو في ذمة الله».</li><li>من سنن الله دوام الصراع بين الحق والباطل، والباطل يضمحل عند ظهور الحق.</li><li>القرآن شفاء لأمراض القلوب من الشبهات والشهوات، والرقية به شفاء لأمراض الأبدان.</li><li>من فضل الله على المؤمن أن جعل كل أحواله خيرًا: شكر في النعمة، وصبر في الشدة.</li><li>سعة علم الله وضآلة علم البشر مهما بلغوا.</li></ul></div></div></div>
+</section>
+<section class="lesson-section" id="l25" data-unit="u10">
+  <div class="lesson-header" tabindex="0" role="button" aria-expanded="false">
+    <div class="lesson-header-text">
+      <div class="lesson-tag">الدرس الخامس والعشرون</div>
+      <h3>تفسير الآيات (105–111)</h3>
+    </div>
+    <button class="done-btn" data-lesson="l25" title="علّم الدرس كمراجَع" aria-pressed="false"><span class="done-icon">✓</span><span class="done-text">راجعتُه</span></button>
+    <div class="lesson-toggle-btn" aria-hidden="true">▾</div>
+  </div>
+  <div class="lesson-body"><div class="lesson-pre"><p class="body-text"><strong>سبب النزول:</strong> كان النبي <span class="saw">ﷺ</span> متواريًا بمكة، فإذا رفع صوته بالقرآن سبّه المشركون، فنزل: <span class="q">﴿وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا وَابْتَغِ بَيْنَ ذَٰلِكَ سَبِيلًا﴾</span>.</p></div><div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-tab="0" aria-selected="true">المعنى الإجمالي</button><button class="tab-btn" role="tab" data-tab="1" aria-selected="false">معاني الكلمات</button><button class="tab-btn" role="tab" data-tab="2" aria-selected="false">أهم الفوائد</button></div><div class="panels"><div class="tab-panel active" role="tabpanel" data-tab="0"><div class="print-label">المعنى الإجمالي</div><ul class="dot-list"><li>أنزل الله القرآن بالحق، محفوظًا من الزيادة والنقص والتبديل، والنبي <span class="saw">ﷺ</span> مبشر ونذير.</li><li>أنزله مفرقًا ليُقرأ على الناس على مهل فيتدبروه.</li><li>سواء آمن المشركون أم لا، فإن الذين أوتوا العلم يخرّون للأذقان سجدًا خشوعًا إذا تُلي عليهم.</li><li>يُدعى الله بأي اسم من أسمائه الحسنى، والتوسط في القراءة بين الجهر والسر.</li><li>الأمر بحمد الله المنزّه عن الولد والشريك والولي من الذل، وتكبيره تكبيرًا.</li></ul></div><div class="tab-panel" role="tabpanel" data-tab="1"><div class="print-label">معاني الكلمات</div><div class="table-wrap"><table class="styled-table"><thead><tr><th>الكلمة</th><th>معناها</th></tr></thead><tbody><tr><td>على مُكث</td><td>على مهل</td></tr></tbody></table></div></div><div class="tab-panel" role="tabpanel" data-tab="2"><div class="print-label">أهم الفوائد</div><ul class="dot-list"><li>أرسل الله الرسل مبشرين ومنذرين لئلا يكون للناس على الله حجة بعدهم.</li><li>القرآن فيه نبأ ما قبلنا وخبر ما بعدنا وحكم ما بيننا، وهو حبل الله المتين.</li><li>من آداب التلاوة القراءة بتؤدة وتمهل، فذلك يعين على الحفظ والفهم والتدبر.</li><li>أعظم أثر للعلم والقرآن تعظيم الله وخشيته.</li><li>مشروعية التسبيح في السجود.</li><li>البكاء عند ذكر الله وقراءة القرآن صفة العارفين بالله وسنة النبي <span class="saw">ﷺ</span>.</li><li>زعم الولد لله من أشنع القول وأعظمه زورًا.</li></ul></div></div></div>
+</section>
+</section>
+</main>
+
+<footer class="footer-bar">
+  <div class="footer-verse">﴿ كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ ﴾</div>
+  <div class="footer-source">المصدر: كتاب «القرآن الكريم وتفسيره» — التعليم الثانوي (نظام المسارات)، السنة الأولى المشتركة، طبعة 1448هـ</div>
+</footer>
+
+<button class="to-top" id="toTop" title="إلى الأعلى">↑</button>
+
+<script>
+(function(){
+  /* ── safe storage ─────────────────────────────── */
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  const KEY_DONE = 'tafsir-review-done', KEY_SCALE = 'tafsir-review-scale', KEY_THEME = 'tafsir-review-theme';
+
+  /* ── lessons accordion ────────────────────────── */
+  function setOpen(sec, open){
+    const h = sec.querySelector('.lesson-header'), b = sec.querySelector('.lesson-body');
+    h.classList.toggle('open', open); b.classList.toggle('open', open);
+    h.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.querySelectorAll('.lesson-header').forEach(h => {
+    h.addEventListener('click', e => {
+      if (e.target.closest('.done-btn')) return;
+      const sec = h.closest('.lesson-section');
+      setOpen(sec, !h.classList.contains('open'));
+    });
+    h.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === h){ e.preventDefault(); h.click(); }
+    });
+  });
+
+  /* ── tabs ─────────────────────────────────────── */
+  function activateTab(sec, idx){
+    sec.querySelectorAll('.tab-btn').forEach(b => {
+      const on = b.dataset.tab === String(idx);
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    sec.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.tab === String(idx)));
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => activateTab(b.closest('.lesson-section'), b.dataset.tab));
+  });
+
+  /* ── progress ─────────────────────────────────── */
+  let done = new Set(store.get(KEY_DONE, []));
+  const total = document.querySelectorAll('.lesson-section').length;
+  function renderProgress(){
+    document.querySelectorAll('.done-btn').forEach(b => {
+      const on = done.has(b.dataset.lesson);
+      b.classList.toggle('done', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.unit-progress').forEach(up => {
+      const u = up.dataset.unit;
+      const ls = [...document.querySelectorAll(`.lesson-section[data-unit="${u}"]`)];
+      const c = ls.filter(s => done.has(s.id)).length;
+      up.querySelector('.up-count').textContent = c;
+      up.classList.toggle('complete', c === ls.length && ls.length > 0);
+    });
+    document.getElementById('doneCount').textContent = done.size;
+    document.getElementById('progressFill').style.width = (total ? done.size / total * 100 : 0) + '%';
+  }
+  document.querySelectorAll('.done-btn').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = b.dataset.lesson;
+      done.has(id) ? done.delete(id) : done.add(id);
+      store.set(KEY_DONE, [...done]); renderProgress();
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (!done.size) return;
+    done = new Set(); store.set(KEY_DONE, []); renderProgress();
+  });
+  renderProgress();
+
+  /* ── font size & theme ────────────────────────── */
+  let scale = store.get(KEY_SCALE, 1);
+  function applyScale(){ document.documentElement.style.setProperty('--scale', scale); }
+  document.getElementById('fontUp').addEventListener('click', () => { scale = Math.min(1.4, +(scale + .1).toFixed(2)); applyScale(); store.set(KEY_SCALE, scale); });
+  document.getElementById('fontDown').addEventListener('click', () => { scale = Math.max(.85, +(scale - .1).toFixed(2)); applyScale(); store.set(KEY_SCALE, scale); });
+  applyScale();
+
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeText').textContent = t === 'dark' ? 'فاتح' : 'داكن';
+    document.getElementById('themeBtn').firstChild.textContent = t === 'dark' ? '☀️ ' : '🌙 ';
+  }
+  let theme = store.get(KEY_THEME, 'light');
+  applyTheme(theme);
+  document.getElementById('themeBtn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(theme); store.set(KEY_THEME, theme); });
+
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  /* ── nav ──────────────────────────────────────── */
+  const navBtns = [...document.querySelectorAll('.toc-btn')];
+  navBtns.forEach(b => b.addEventListener('click', () => {
+    document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+  const units = [...document.querySelectorAll('.unit')];
+  function markActiveUnit(){
+    const y = window.scrollY + 90;
+    let cur = units[0];
+    units.forEach(u => { if (u.offsetTop <= y) cur = u; });
+    navBtns.forEach(b => {
+      const on = cur && b.dataset.target === cur.id;
+      if (on && !b.classList.contains('active')) b.scrollIntoView({block:'nearest', inline:'center'});
+      b.classList.toggle('active', on);
+    });
+    document.getElementById('toTop').classList.toggle('show', window.scrollY > 600);
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking){ requestAnimationFrame(() => { markActiveUnit(); ticking = false; }); ticking = true; } });
+  markActiveUnit();
+  document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ── search (diacritics / hamza insensitive) ─── */
+  const DIAC = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/;
+  const MAP = {'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي','ﷺ':' صلى الله عليه وسلم '};
+  // returns {norm, idx} where idx[i] = index in original for norm[i]
+  function normalize(s){
+    let norm = '', idx = [];
+    for (let i = 0; i < s.length; i++){
+      const ch = s[i];
+      if (DIAC.test(ch)) continue;
+      const m = MAP[ch] !== undefined ? MAP[ch] : ch.toLowerCase();
+      for (const c of m){ norm += c; idx.push(i); }
+    }
+    return {norm, idx};
+  }
+  const normQ = s => normalize(s).norm.replace(/\s+/g, ' ').trim();
+  const escH = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  let index = null;
+  function buildIndex(){
+    if (index) return;
+    index = [];
+    document.querySelectorAll('.unit').forEach(u => {
+      const uname = u.querySelector('.unit-head h2').textContent.trim();
+      const card = u.querySelector('.surah-card');
+      if (card){
+        const text = card.textContent.replace(/\s+/g, ' ').trim();
+        index.push({type:'unit', id:u.id, badge:uname, title:'التعريف بالسورة', text, n:normalize(text)});
+      }
+      u.querySelectorAll('.lesson-section').forEach(sec => {
+        const tag = sec.querySelector('.lesson-tag').textContent.trim();
+        const title = sec.querySelector('.lesson-header h3').textContent.trim();
+        const parts = [];
+        const pre = sec.querySelector('.lesson-pre, .lesson-plain');
+        if (pre) parts.push({tab:null, el:pre});
+        sec.querySelectorAll('.tab-panel').forEach(p => parts.push({tab:p.dataset.tab, el:p}));
+        parts.forEach(pt => {
+          const label = pt.el.querySelector('.print-label');
+          let text = pt.el.textContent;
+          if (label) text = text.replace(label.textContent, '');
+          text = text.replace(/\s+/g, ' ').trim();
+          const tabName = pt.tab !== null ? sec.querySelector(`.tab-btn[data-tab="${pt.tab}"]`).textContent : '';
+          index.push({type:'lesson', id:sec.id, tab:pt.tab, badge:uname + ' · ' + tag, title: title + (tabName ? ' — ' + tabName : ''), titleN: normalize(title).norm, text, n:normalize(text)});
+        });
+      });
+    });
+  }
+
+  function snippet(item, q){
+    const pos = item.n.norm.indexOf(q);
+    if (pos < 0) return escH(item.text.slice(0, 110)) + '…';
+    const oS = item.n.idx[pos], oE = item.n.idx[pos + q.length - 1] + 1;
+    const from = Math.max(0, oS - 40), to = Math.min(item.text.length, oE + 70);
+    return (from > 0 ? '…' : '') + escH(item.text.slice(from, oS)) + '<mark>' + escH(item.text.slice(oS, oE)) + '</mark>' + escH(item.text.slice(oE, to)) + (to < item.text.length ? '…' : '');
+  }
+
+  const input = document.getElementById('searchInput');
+  const resEl = document.getElementById('searchResults');
+  const clearBtn = document.getElementById('searchClear');
+  let hits = [], kb = -1;
+
+  function runSearch(){
+    const raw = input.value;
+    clearBtn.classList.toggle('visible', raw.length > 0);
+    const q = normQ(raw);
+    kb = -1;
+    if (q.length < 2){ resEl.classList.remove('visible'); resEl.innerHTML = ''; return; }
+    buildIndex();
+    hits = index.filter(it => it.n.norm.includes(q) || (it.titleN && it.titleN.includes(q))).slice(0, 12);
+    if (!hits.length){
+      resEl.innerHTML = `<div class="search-no-result">لا توجد نتائج لـ «${escH(raw.trim())}»</div>`;
+    } else {
+      resEl.innerHTML = hits.map((it, i) => `
+        <div class="search-result-item" role="option" data-i="${i}">
+          <span class="sri-badge">${escH(it.badge)}</span>
+          <div class="sri-text">
+            <div class="sri-title">${escH(it.title)}</div>
+            <div class="sri-snippet">${snippet(it, q)}</div>
+          </div>
+        </div>`).join('');
+      resEl.querySelectorAll('.search-result-item').forEach(el => el.addEventListener('click', () => go(hits[+el.dataset.i])));
+    }
+    resEl.classList.add('visible');
+  }
+
+  function closeSearch(){ resEl.classList.remove('visible'); }
+  function go(it){
+    closeSearch(); input.blur();
+    const el = document.getElementById(it.id);
+    if (!el) return;
+    let target = el;
+    if (it.type === 'lesson'){
+      setOpen(el, true);
+      if (it.tab !== null){
+        activateTab(el, it.tab);
+        target = el.querySelector(`.tab-panel[data-tab="${it.tab}"]`);
+      } else {
+        target = el.querySelector('.lesson-pre, .lesson-plain') || el;
+      }
+    } else {
+      target = el.querySelector('.surah-card') || el;
+    }
+    setTimeout(() => {
+      const navH = document.querySelector('.toc-wrapper').offsetHeight;
+      const head = it.type === 'lesson' ? el : target;
+      window.scrollTo({top: head.getBoundingClientRect().top + window.scrollY - navH - 10, behavior:'smooth'});
+      target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+    }, 60);
+  }
+
+  input.addEventListener('input', runSearch);
+  input.addEventListener('focus', () => { if (input.value.trim().length >= 2) runSearch(); });
+  input.addEventListener('keydown', e => {
+    const items = [...resEl.querySelectorAll('.search-result-item')];
+    if (e.key === 'Escape'){ input.value = ''; runSearch(); return; }
+    if (!items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      kb = e.key === 'ArrowDown' ? (kb + 1) % items.length : (kb - 1 + items.length) % items.length;
+      items.forEach((x, i) => x.classList.toggle('kb', i === kb));
+      items[kb].scrollIntoView({block:'nearest'});
+    } else if (e.key === 'Enter'){
+      e.preventDefault(); go(hits[kb >= 0 ? kb : 0]);
+    }
+  });
+  clearBtn.addEventListener('click', () => { input.value = ''; runSearch(); input.focus(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) closeSearch(); });
+
+  /* ── print: open everything ───────────────────── */
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.lesson-section').forEach(s => s.querySelector('.lesson-body').classList.add('open')));
+})();
+</script>
+</body>
+</html>
