@@ -1126,7 +1126,8 @@ function handleVisibilityChange() {
     if (document.hidden) {
         violations++;
         document.getElementById('violationCount').textContent = violations;
-        document.getElementById('violationBadge').classList.remove('hidden');
+        // تم تعطيل إظهار عداد المخالفات عند الخروج
+        // document.getElementById('violationBadge').classList.remove('hidden');
         rootRef.child('responses').child(currentExam.id).child(currentStudent.civilId)
                .child('violations').set(violations);
     }
