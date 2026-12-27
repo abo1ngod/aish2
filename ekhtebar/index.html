@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#056955">
+<title>لجنتي ورقم جلوسي - ثانوية عشيرة</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#EFF8EC;color:#062F1F;font-family:Tajawal,Tahoma,sans-serif;line-height:1.6}
+main{max-width:480px;margin:auto;padding:16px 16px 32px}
+.card{background:#fff;border:1px solid #BEDFAF;border-radius:14px;padding:16px;margin-top:14px}
+.logos{display:flex;justify-content:space-between;align-items:center}
+.logos img{height:52px;max-width:42%;object-fit:contain}
+.head{background:#056955;color:#fff;border-radius:14px;padding:16px;text-align:center;margin-top:14px}
+h1{font-size:22px;margin:0}
+.head p{margin:2px 0 0;color:#D4EBC8;font-size:15px}
+h2{font-size:18px;color:#056955;margin:0 0 6px}
+label{display:block;font-weight:500;margin-bottom:8px}
+input{width:100%;height:52px;font:500 20px Tajawal,Tahoma,sans-serif;text-align:center;color:#062F1F;background:#fff;border:1.5px solid #056955;border-radius:10px}
+input::placeholder{color:#6b7f75;font-weight:400;font-size:17px}
+button{width:100%;height:52px;font:700 18px Tajawal,Tahoma,sans-serif;color:#fff;background:#056955;border:0;border-radius:10px;cursor:pointer}
+button[aria-busy=true]{background:#4f8f80}
+:focus-visible{outline:3px solid #8F5A8E;outline-offset:2px}
+#card:focus{outline:none}
+#msg{color:#A32D2D;min-height:26px;margin:4px 0;font-size:15px}
+.name{font-size:20px;font-weight:700;text-align:center;margin:0}
+.sub{text-align:center;color:#4c6459;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.box{color:#fff;border-radius:12px;padding:12px 8px;text-align:center}
+.box span{display:block;font-size:15px}
+.box b{display:block;font-size:24px;line-height:1.5}
+.com{background:#6A4F79}.com span{color:#E6DCEB}
+.seat{background:#056955}.seat span{color:#D4EBC8}
+.seat b{font-size:28px;line-height:36px}
+.place{background:#EFF8EC;border:1px solid #BEDFAF;border-radius:12px;padding:10px;text-align:center;margin-top:10px;font-size:17px}
+.row{display:grid;grid-template-columns:74px 56px 1fr;gap:8px;padding:10px 0;border-top:1px solid #D4EBC8;align-items:start}
+.row .d{color:#4c6459}
+.row b{font-weight:700}
+.row small{color:#6A4F79;font-size:14px;margin-inline-start:6px}
+.hint{color:#4c6459;margin:0 0 8px;font-size:15px}
+ul{margin:0;padding-inline-start:20px}
+li{padding:5px 0}
+li::marker{color:#056955}
+footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<div class="card logos" style="margin-top:0"><img src="../sch/2.png" alt="وزارة التعليم"><img src="../sch/2.jpeg" alt="ثانوية عشيرة"></div>
+<div class="head"><h1>ثانوية عشيرة</h1><p>اختبارات الفصل الدراسي الأول 1448 هـ</p></div>
+<form class="card" id="form" novalidate>
+<label for="id">رقم الهوية أو الإقامة</label>
+<input id="id" inputmode="numeric" autocomplete="off" placeholder="10 أرقام" aria-describedby="msg">
+<div id="msg" aria-live="polite"></div>
+<button id="go">عرض بياناتي</button>
+</form>
+<div id="result" hidden>
+<section class="card" id="card" tabindex="-1">
+<p class="name" id="name"></p><p class="sub" id="cls"></p>
+<div class="pair"><div class="box com"><span id="com"></span><b id="title"></b></div><div class="box seat"><span>رقم الجلوس</span><b id="seat"></b></div></div>
+<div class="place" id="place"></div>
+</section>
+<section class="card"><h2>جدول اختباراتك</h2><p class="hint">تبدأ الاختبارات الساعة 7:30 صباحًا</p><div id="table"></div></section>
+<section class="card" id="notesCard"><h2>تعليمات مهمة</h2><ul id="notes"></ul></section>
+</div>
+<footer>لجنة الضبط والتحكم</footer>
+</main>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgZEaN-LfTQ5mXKqNjeItAzjRJMrpRgrWY0ic06rml-0dPXo6bBnSsC3-H4mnRZPqp6Q/exec";
+const DAYS = [["الأحد","25/7"],["الاثنين","26/7"],["الثلاثاء","27/7"],["الأربعاء","28/7"],["الخميس","29/7"]];
+const EXAMS = {
+  "أول ثانوي": [["رياضيات"],["انجليزي"],["أحياء"],["كيمياء"],["كفايات لغوية"]],
+  "ثاني ثانوي": [["أحياء","كفايات لغوية"],["انجليزي"],["رياضيات"],["كيمياء"],["فيزياء"]],
+  "ثالث ثانوي": [["رياضيات"],["انجليزي"],["فيزياء"],["كيمياء"],["علم أرض"]]
+};
+const $ = i => document.getElementById(i);
+const el = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
+const digits = t => t.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/\D/g, "");
+let busy = false;
+
+$("id").addEventListener("input", () => { $("id").value = digits($("id").value).slice(0, 10); $("msg").textContent = ""; });
+
+async function ask(id) {
+  for (let turn = 0; ; turn++) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const r = await fetch(SCRIPT_URL, { method: "POST", body: id, signal: stop.signal });
+      const data = await r.json();
+      if (data.status === "error") throw new Error("server");
+      return data;
+    } catch (err) {
+      if (turn) throw err;
+      await new Promise(done => setTimeout(done, 1000 + Math.random() * 1500));
+    } finally { clearTimeout(timer); }
+  }
+}
+
+function show(s, notes) {
+  $("name").textContent = s.name;
+  $("cls").textContent = s.grade + "، شعبة " + s.section;
+  $("com").textContent = "اللجنة " + s.committee;
+  $("title").textContent = s.title;
+  $("seat").textContent = s.seat;
+  $("place").replaceChildren("المكان: ", el("b", s.place || "يحدد لاحقًا"));
+  $("table").replaceChildren(...(EXAMS[s.grade] || []).map((list, i) => {
+    const row = el("div", "", "row"), subjects = el("div", "");
+    list.forEach((x, k) => {
+      const line = el("div", ""); line.append(el("b", x));
+      if (list.length > 1) line.append(el("small", k ? "الفترة الثانية" : "الفترة الأولى"));
+      subjects.append(line);
+    });
+    row.append(el("span", DAYS[i][0]), el("span", DAYS[i][1], "d"), subjects);
+    return row;
+  }));
+  $("notes").replaceChildren(...(notes || []).map(t => el("li", t)));
+  $("notesCard").hidden = !(notes && notes.length);
+  $("result").hidden = false;
+  $("card").focus({ preventScroll: true });
+  $("card").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const id = digits($("id").value);
+  $("result").hidden = true;
+  if (id.length !== 10) { $("msg").textContent = "اكتب رقم الهوية كاملًا، وهو 10 أرقام"; $("id").focus(); return; }
+  busy = true; $("msg").textContent = ""; $("go").textContent = "جارٍ البحث..."; $("go").setAttribute("aria-busy", "true");
+  try {
+    const data = await ask(id);
+    if (data.status === "success") show(data.student, data.notes);
+    else $("msg").textContent = "لم نجد هذا الرقم. تأكد منه، أو راجع لجنة الضبط والتحكم";
+  } catch (err) {
+    $("msg").textContent = "تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى";
+  } finally { busy = false; $("go").textContent = "عرض بياناتي"; $("go").removeAttribute("aria-busy"); }
+});
+</script>
+</body>
+</html>
