@@ -47,6 +47,16 @@ button[aria-busy=true]{background:#4f8f80}
 ul{margin:0;padding-inline-start:20px}
 li{padding:5px 0}
 li::marker{color:#056955}
+textarea{width:100%;min-height:110px;resize:vertical;font:400 17px/1.6 Tajawal,Tahoma,sans-serif;color:#062F1F;background:#fff;border:1.5px solid #056955;border-radius:10px;padding:10px}
+.meta{display:flex;justify-content:space-between;gap:10px;color:#4c6459;font-size:14px;margin:4px 0 8px}
+#vmsg{min-height:24px;font-size:15px;color:#056955}
+#vmsg.bad{color:#A32D2D}
+.note{border-top:1px solid #D4EBC8;padding:12px 0}
+.note .top{display:flex;justify-content:space-between;gap:8px;color:#4c6459;font-size:14px}
+.note .top b{color:#6A4F79;font-weight:500}
+.note p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note .ans{background:#EFF8EC;border:1px solid #BEDFAF;border-radius:10px;padding:8px 10px;margin-top:8px}
+.log{text-align:center;color:#4c6459;font-size:14px;margin:14px 0 0}
 footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 </style>
 </head>
@@ -68,6 +78,18 @@ footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 </section>
 <section class="card"><h2>جدول اختباراتك</h2><p class="hint">تبدأ الاختبارات الساعة 7:30 صباحًا</p><div id="table"></div></section>
 <section class="card" id="notesCard"><h2>تعليمات مهمة</h2><ul id="notes"></ul></section>
+<section class="card" id="voice" hidden><h2>صوتك مسموع</h2>
+<p class="hint">اكتب ملاحظتك، وتصل إلى لجنة الضبط والتحكم باسمك.</p>
+<form id="vform" novalidate>
+<label for="text">ملاحظتك</label>
+<textarea id="text" maxlength="300" aria-describedby="vmsg"></textarea>
+<div class="meta"><span id="left"></span><span id="count"></span></div>
+<button id="send">إرسال الملاحظة</button>
+</form>
+<div id="vmsg" aria-live="polite"></div>
+<div id="mine"></div>
+</section>
+<p class="log">يُسجل وقت الدخول لمتابعة اطلاع الطلاب.</p>
 </div>
 <footer>تنفيذ الأستاذ عائش المقاطي</footer>
 </main>
@@ -83,15 +105,18 @@ const $ = i => document.getElementById(i);
 const el = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
 const digits = t => t.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/\D/g, "");
 const date = t => { const n = el("span", "", "d"), [d, m] = t.split("/"); n.append(el("bdi", d), " / ", el("bdi", m)); return n; };
-let busy = false;
+let busy = false, current = "", once = "", sending = false, last = "";
+const random = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join("");
+let key = "";
+try { key = localStorage.getItem("ekhtebar_key") || ""; if (!key) { key = random(); localStorage.setItem("ekhtebar_key", key); } } catch (err) { key = key || random(); }
 
 $("id").addEventListener("input", () => { $("id").value = digits($("id").value).slice(0, 10); $("msg").textContent = ""; });
 
-async function ask(id) {
+async function ask(body) {
   for (let turn = 0; ; turn++) {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
     try {
-      const r = await fetch(SCRIPT_URL, { method: "POST", body: id, signal: stop.signal });
+      const r = await fetch(SCRIPT_URL, { method: "POST", body, signal: stop.signal });
       const data = await r.json();
       if (data.status === "error") throw new Error("server");
       return data;
@@ -126,16 +151,62 @@ function show(s, notes) {
   $("card").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
+const count = () => { $("count").textContent = $("text").value.length + " من 300"; };
+$("text").addEventListener("input", () => { count(); once = ""; $("vmsg").textContent = ""; });
+
+function drawVoice(v) {
+  const open = v.today > 0;
+  $("vform").hidden = !open;
+  $("left").textContent = "بقي لك اليوم " + v.today + "، وهذا الأسبوع " + v.week;
+  if (!open) { $("vmsg").className = ""; $("vmsg").textContent = v.week > 0 ? "اكتمل عدد ملاحظاتك اليوم. يمكنك الإرسال غدًا." : "اكتمل عدد ملاحظاتك هذا الأسبوع. يمكنك الإرسال يوم الأحد."; }
+  $("mine").replaceChildren(...v.notes.map(n => {
+    const box = el("div", "", "note"), top = el("div", "", "top");
+    top.append(el("span", n.day + " " + n.date + "، " + n.time), el("b", n.state));
+    box.append(top, el("p", n.text));
+    if (n.answer) { const a = el("div", "", "ans"); a.append(el("b", "رد اللجنة"), el("p", n.answer)); box.append(a); }
+    return box;
+  }));
+  $("voice").hidden = false;
+}
+
+async function openVoice(id) {
+  try {
+    const v = await ask(JSON.stringify({ action: "open", id, key }));
+    if (v.status === "voice" && id === current) drawVoice(v);
+  } catch (err) {}
+}
+
+$("vform").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (sending) return;
+  const text = $("text").value.trim(), id = current, bad = t => { $("vmsg").className = "bad"; $("vmsg").textContent = t; };
+  if (text.length < 3) { bad("اكتب ملاحظتك أولًا"); $("text").focus(); return; }
+  sending = true; once = once || random(); $("vmsg").textContent = ""; $("send").textContent = "جارٍ الإرسال..."; $("send").setAttribute("aria-busy", "true");
+  try {
+    const v = await ask(JSON.stringify({ action: "say", id, key, text, once }));
+    if (id !== current) return;
+    if (v.status !== "voice") throw new Error("refused");
+    if (!v.full) { $("text").value = ""; count(); once = ""; $("vmsg").className = ""; $("vmsg").textContent = "وصلت ملاحظتك. شكرًا لك."; }
+    drawVoice(v);
+    if (!v.full && !v.today) $("vmsg").textContent = "وصلت ملاحظتك. " + $("vmsg").textContent;
+  } catch (err) { if (id === current) bad("لم تصل ملاحظتك. تأكد من الإنترنت ثم حاول مرة أخرى"); }
+  finally { sending = false; $("send").textContent = "إرسال الملاحظة"; $("send").removeAttribute("aria-busy"); }
+});
+
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   if (busy) return;
   const id = digits($("id").value);
-  $("result").hidden = true;
+  $("result").hidden = $("voice").hidden = true; current = "";
   if (id.length !== 10) { $("msg").textContent = "اكتب رقم الهوية كاملًا، وهو 10 أرقام"; $("id").focus(); return; }
   busy = true; $("msg").textContent = ""; $("go").textContent = "جارٍ البحث..."; $("go").setAttribute("aria-busy", "true");
   try {
     const data = await ask(id);
-    if (data.status === "success") show(data.student, data.notes);
+    if (data.status === "success") {
+      if (id !== last) { $("text").value = ""; once = ""; last = id; }
+      count(); $("vmsg").textContent = ""; $("mine").replaceChildren(); current = id;
+      show(data.student, data.notes); openVoice(id);
+    }
     else $("msg").textContent = "لم نجد هذا الرقم. تأكد منه، أو راجع لجنة الضبط والتحكم";
   } catch (err) {
     $("msg").textContent = "تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى";
