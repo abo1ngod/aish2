@@ -18,6 +18,7 @@ main{max-width:480px;margin:auto;padding:16px 16px 32px}
 .logos img{height:52px;max-width:42%;object-fit:contain}
 .head{background:#056955;color:#fff;border-radius:14px;padding:16px;text-align:center;margin-top:14px}
 h1{font-size:22px;margin:0}
+.team{font-size:20px;font-weight:700;line-height:1.5}
 .head p{margin:2px 0 0;color:#D4EBC8;font-size:15px}
 h2{font-size:18px;color:#056955;margin:0 0 6px}
 label{display:block;font-weight:500;margin-bottom:8px}
@@ -52,7 +53,7 @@ footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 <body>
 <main>
 <div class="card logos" style="margin-top:0"><img src="../sch/2.png" alt="وزارة التعليم"><img src="../sch/2.jpeg" alt="ثانوية عشيرة"></div>
-<div class="head"><h1>ثانوية عشيرة</h1><p>اختبارات الفصل الدراسي الأول 1448 هـ</p></div>
+<div class="head"><h1>ثانوية عشيرة</h1><div class="team">لجنة الضبط والتحكم</div><p>اختبارات الفصل الدراسي الأول 1448 هـ</p></div>
 <form class="card" id="form" novalidate>
 <label for="id">رقم الهوية أو الإقامة</label>
 <input id="id" inputmode="numeric" autocomplete="off" placeholder="10 أرقام" aria-describedby="msg">
@@ -68,7 +69,7 @@ footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 <section class="card"><h2>جدول اختباراتك</h2><p class="hint">تبدأ الاختبارات الساعة 7:30 صباحًا</p><div id="table"></div></section>
 <section class="card" id="notesCard"><h2>تعليمات مهمة</h2><ul id="notes"></ul></section>
 </div>
-<footer>لجنة الضبط والتحكم</footer>
+<footer>تنفيذ الأستاذ عائش المقاطي</footer>
 </main>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgZEaN-LfTQ5mXKqNjeItAzjRJMrpRgrWY0ic06rml-0dPXo6bBnSsC3-H4mnRZPqp6Q/exec";
@@ -81,6 +82,7 @@ const EXAMS = {
 const $ = i => document.getElementById(i);
 const el = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
 const digits = t => t.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/\D/g, "");
+const date = t => { const n = el("span", "", "d"), [d, m] = t.split("/"); n.append(el("bdi", d), " / ", el("bdi", m)); return n; };
 let busy = false;
 
 $("id").addEventListener("input", () => { $("id").value = digits($("id").value).slice(0, 10); $("msg").textContent = ""; });
@@ -114,7 +116,7 @@ function show(s, notes) {
       if (list.length > 1) line.append(el("small", k ? "الفترة الثانية" : "الفترة الأولى"));
       subjects.append(line);
     });
-    row.append(el("span", DAYS[i][0]), el("span", DAYS[i][1], "d"), subjects);
+    row.append(el("span", DAYS[i][0]), date(DAYS[i][1]), subjects);
     return row;
   }));
   $("notes").replaceChildren(...(notes || []).map(t => el("li", t)));
