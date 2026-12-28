@@ -1499,7 +1499,7 @@
             'عبدالله ماجد  الشيباني',
             'عبدالله مفرس  المقاطي',
             'عواض سعود',
-            'سطان السيالي',
+            'سند موسم',
             'متعب النفيعي',
             'محمد مسفر المقاطي',
             'محمد مسفرالحارثي',
@@ -1681,6 +1681,7 @@
             container.innerHTML = '';
 
             committees.forEach((committee, index) => {
+                if (committee.id === 7) return; // اللجنة السابعة مخفية
                 const div = document.createElement('div');
                 div.className = 'flex items-center justify-between bg-slate-600 p-4 rounded-lg';
 
@@ -2306,6 +2307,7 @@
             container.innerHTML = '';
 
             committees.forEach((committee) => {
+                if (committee.id === 7) return; // اللجنة السابعة مخفية
                 const supervisors = committeeSupervisors[committee.id] || [];
                 const available = getAvailableSupervisors(committee.id);
 
