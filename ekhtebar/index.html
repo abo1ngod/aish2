@@ -14,12 +14,14 @@
 body{margin:0;background:#EFF8EC;color:#062F1F;font-family:Tajawal,Tahoma,sans-serif;line-height:1.6}
 main{max-width:480px;margin:auto;padding:16px 16px 32px}
 .card{background:#fff;border:1px solid #BEDFAF;border-radius:14px;padding:16px;margin-top:14px}
-.logos{display:flex;justify-content:space-between;align-items:center}
-.logos img{height:52px;max-width:42%;object-fit:contain}
-.head{background:#056955;color:#fff;border-radius:14px;padding:16px;text-align:center;margin-top:14px}
-h1{font-size:22px;margin:0}
-.team{font-size:20px;font-weight:700;line-height:1.5}
-.head p{margin:2px 0 0;color:#D4EBC8;font-size:15px}
+.hero{background:#fff;border:1px solid #BEDFAF;border-radius:16px;overflow:hidden}
+.art{display:block;width:100%;height:auto}
+.line{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:6px}
+.line img{width:100%;height:46px;object-fit:contain}
+.head{background:#056955;color:#fff;border-top:4px solid #8F5A8E;padding:8px 12px 9px;text-align:center}
+h1{font-size:21px;line-height:1.4;margin:0}
+.team{font-size:18px;font-weight:700;line-height:1.4;white-space:nowrap}
+.head p{margin:3px 0 0;color:#D4EBC8;font-size:15px}
 h2{font-size:18px;color:#056955;margin:0 0 6px}
 label{display:block;font-weight:500;margin-bottom:8px}
 input{width:100%;height:52px;font:500 20px Tajawal,Tahoma,sans-serif;text-align:center;color:#062F1F;background:#fff;border:1.5px solid #056955;border-radius:10px}
@@ -31,14 +33,13 @@ button[aria-busy=true]{background:#4f8f80}
 #msg{color:#A32D2D;min-height:26px;margin:4px 0;font-size:15px}
 .name{font-size:20px;font-weight:700;text-align:center;margin:0}
 .sub{text-align:center;color:#4c6459;margin:0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.box{color:#fff;border-radius:12px;padding:12px 8px;text-align:center}
-.box span{display:block;font-size:15px}
-.box b{display:block;font-size:24px;line-height:1.5}
-.com{background:#6A4F79}.com span{color:#E6DCEB}
-.seat{background:#056955}.seat span{color:#D4EBC8}
-.seat b{font-size:28px;line-height:36px}
-.place{background:#EFF8EC;border:1px solid #BEDFAF;border-radius:12px;padding:10px;text-align:center;margin-top:10px;font-size:17px}
+.com{background:#056955;color:#fff;border-radius:14px;padding:14px 10px;text-align:center;margin-top:14px;border:2px solid #fff;box-shadow:0 0 0 2px #8F5A8E}
+.com div{font-size:20px;color:#D4EBC8;font-weight:500}
+.com b{display:block;font-size:30px;line-height:1.45;color:#fff}
+.seat{background:#E6DCEB;color:#4C274A;border-radius:14px;padding:10px;text-align:center;margin-top:12px}
+.seat span{font-size:17px}
+.seat b{display:block;font-size:36px;line-height:1.25;letter-spacing:1px}
+.place{background:#EFF8EC;border:1px solid #BEDFAF;border-radius:14px;padding:12px;text-align:center;margin-top:12px;font-size:19px}
 .row{display:grid;grid-template-columns:74px 56px 1fr;gap:8px;padding:10px 0;border-top:1px solid #D4EBC8;align-items:start}
 .row .d{color:#4c6459}
 .row b{font-weight:700}
@@ -56,14 +57,30 @@ textarea{width:100%;min-height:110px;resize:vertical;font:400 17px/1.6 Tajawal,T
 .note .top b{color:#6A4F79;font-weight:500}
 .note p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .note .ans{background:#EFF8EC;border:1px solid #BEDFAF;border-radius:10px;padding:8px 10px;margin-top:8px}
-.log{text-align:center;color:#4c6459;font-size:14px;margin:14px 0 0}
+.join{display:block;position:relative;height:112px;margin:24px 0 44px;perspective:900px;text-decoration:none;border-radius:16px}
+.flip{display:block;position:relative;height:100%;transform-style:preserve-3d;animation:flip 5.2s ease-in-out infinite}
+.side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.s1{background:#fff;border:2px solid #056955}
+.s1 img{height:68px;width:auto;max-width:84%}
+.s2{background:#056955;border:2px solid #8F5A8E;color:#fff;font-size:27px;font-weight:700;transform:rotateX(180deg)}
+.s2 svg{width:28px;height:28px}
+.join::before{content:"";position:absolute;inset:0;border-radius:16px;animation:ring 1.3s ease-out infinite}
+.tap{position:absolute;bottom:-26px;left:50%;display:flex;align-items:center;gap:8px;background:#6A4F79;color:#fff;border:2px solid #fff;border-radius:22px;padding:4px 18px;font-size:18px;font-weight:700;white-space:nowrap;transform:translateX(-50%) translateZ(80px)}
+.tap svg{width:26px;height:26px;animation:tap 1.3s ease-in-out infinite}
+.join:active .flip{filter:brightness(.92)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(143,90,142,.65)}80%,100%{box-shadow:0 0 0 13px rgba(143,90,142,0)}}
+@keyframes tap{0%,100%{transform:translateY(4px)}50%{transform:translateY(-7px)}}
+@keyframes flip{0%,38.5%{transform:rotateX(0)}50%,88.5%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
+@media (prefers-reduced-motion:reduce){.join{height:auto}.flip,.tap svg,.join::before{animation:none}.flip{height:auto}.side{position:static;transform:none;height:96px;margin-top:8px}}
 footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 </style>
 </head>
 <body>
 <main>
-<div class="card logos" style="margin-top:0"><img src="../sch/2.png" alt="وزارة التعليم"><img src="../sch/2.jpeg" alt="ثانوية عشيرة"></div>
-<div class="head"><h1>ثانوية عشيرة</h1><div class="team">لجنة الضبط والتحكم</div><p>اختبارات الفصل الدراسي الأول 1448 هـ</p></div>
+<header class="hero">
+<img class="art" src="yamal.jpg" width="1100" height="278" alt="يا مال العز">
+<div class="head"><div class="line"><img src="moe-w.png" alt="وزارة التعليم"><div><h1>ثانوية عشيرة</h1><div class="team">لجنة الضبط والتحكم</div></div><img src="sch-w.png" alt="شعار ثانوية عشيرة"></div><p>اختبارات الفصل الدراسي الأول 1448 هـ</p></div>
+</header>
 <form class="card" id="form" novalidate>
 <label for="id">رقم الهوية أو الإقامة</label>
 <input id="id" inputmode="numeric" autocomplete="off" placeholder="10 أرقام" aria-describedby="msg">
@@ -73,7 +90,8 @@ footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 <div id="result" hidden>
 <section class="card" id="card" tabindex="-1">
 <p class="name" id="name"></p><p class="sub" id="cls"></p>
-<div class="pair"><div class="box com"><span id="com"></span><b id="title"></b></div><div class="box seat"><span>رقم الجلوس</span><b id="seat"></b></div></div>
+<div class="com"><div id="com"></div><b id="title"></b></div>
+<div class="seat"><span>رقم الجلوس</span><b id="seat"></b></div>
 <div class="place" id="place"></div>
 </section>
 <section class="card"><h2>جدول اختباراتك</h2><p class="hint">تبدأ الاختبارات الساعة 7:30 صباحًا</p><div id="table"></div></section>
@@ -89,8 +107,11 @@ footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 <div id="vmsg" aria-live="polite"></div>
 <div id="mine"></div>
 </section>
-<p class="log">يُسجل وقت الدخول لمتابعة اطلاع الطلاب.</p>
 </div>
+<a class="join" href="https://www.muajh.com/Mubadarat_Tafaulia/yamal_alizz.php?play=1&amp;mt=5bdconL3pjUvup4LSJyQy15hR-bgFiqP34iTP8_yUlA#k=i1a62Xpj_Y2NNzbfWKlwY-eNLTe7gBwgc_nNlhurgWTbzQ6g0EolHaUb228sv7HxZhNU7mbTzcabXSDxxTfWggwBi99svdkEVLYdJGMcCwA" target="_blank" rel="noopener" aria-label="اعتزاز، شاركنا مبادرة يا مال العز">
+<span class="flip"><span class="side s1"><img src="eatizaz.png" width="700" height="192" alt=""></span><span class="side s2">شاركنا مبادرة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+<span class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.500a1.500 1.500 0 0 1 3 0V12M11 11.500v-2a1.500 1.500 0 1 1 3 0V12M14 10.500a1.500 1.500 0 0 1 3 0V12M17 11.500a1.500 1.500 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.700L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.500 1.500 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.280.280L8 13"/></svg>اضغط هنا</span>
+</a>
 <footer>تنفيذ الأستاذ عائش المقاطي</footer>
 </main>
 <script>
@@ -130,8 +151,8 @@ async function ask(body) {
 function show(s, notes) {
   $("name").textContent = s.name;
   $("cls").textContent = s.grade + "، شعبة " + s.section;
-  $("com").textContent = "اللجنة " + s.committee;
-  $("title").textContent = s.title;
+  $("com").textContent = "اللجنة: " + s.committee;
+  $("title").textContent = "لجنة: " + s.title;
   $("seat").textContent = s.seat;
   $("place").replaceChildren("المكان: ", el("b", s.place || "يحدد لاحقًا"));
   $("table").replaceChildren(...(EXAMS[s.grade] || []).map((list, i) => {
