@@ -72,6 +72,17 @@ textarea{width:100%;min-height:110px;resize:vertical;font:400 17px/1.6 Tajawal,T
 @keyframes tap{0%,100%{transform:translateY(4px)}50%{transform:translateY(-7px)}}
 @keyframes flip{0%,38.5%{transform:rotateX(0)}50%,88.5%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
 @media (prefers-reduced-motion:reduce){.join{height:auto}.flip,.tap svg,.join::before{animation:none}.flip{height:auto}.side{position:static;transform:none;height:96px;margin-top:8px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 44px}
+.pair .join{margin:0}
+.pair .side{gap:6px;padding:0 8px 12px;text-align:center;line-height:1.35}
+.pair .s1 img{height:auto;max-width:94%}
+.pair .s2{font-size:21px}
+.pair .side svg{flex:none;width:24px;height:24px}
+.pair .tap{padding:3px 14px;font-size:16px}
+.pair .tap svg{width:22px;height:22px}
+.alerts .s1{border-color:#6A4F79;color:#6A4F79;font-size:21px;font-weight:700}
+.alerts .s2{background:#6A4F79;border-color:#056955}
+.alerts .tap{background:#056955}
 footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 </style>
 </head>
@@ -108,10 +119,16 @@ footer{text-align:center;color:#4c6459;font-size:14px;margin-top:18px}
 <div id="mine"></div>
 </section>
 </div>
+<div class="pair">
 <a class="join" href="https://www.muajh.com/Mubadarat_Tafaulia/yamal_alizz.php?play=1&amp;mt=5bdconL3pjUvup4LSJyQy15hR-bgFiqP34iTP8_yUlA#k=i1a62Xpj_Y2NNzbfWKlwY-eNLTe7gBwgc_nNlhurgWTbzQ6g0EolHaUb228sv7HxZhNU7mbTzcabXSDxxTfWggwBi99svdkEVLYdJGMcCwA" target="_blank" rel="noopener" aria-label="اعتزاز، شاركنا مبادرة يا مال العز">
 <span class="flip"><span class="side s1"><img src="eatizaz.png" width="700" height="192" alt=""></span><span class="side s2">شاركنا مبادرة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
 <span class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.500a1.500 1.500 0 0 1 3 0V12M11 11.500v-2a1.500 1.500 0 1 1 3 0V12M14 10.500a1.500 1.500 0 0 1 3 0V12M17 11.500a1.500 1.500 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.700L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.500 1.500 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.280.280L8 13"/></svg>اضغط هنا</span>
 </a>
+<a class="join alerts" href="tanbihat.html" target="_blank" rel="noopener" aria-label="تنبيهات الاختبارات">
+<span class="flip"><span class="side s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span>تنبيهات<br>الاختبارات</span></span><span class="side s2"><span>تنبيهات<br>الاختبارات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+<span class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4.500a1.500 1.500 0 0 1 3 0V12M11 11.500v-2a1.500 1.500 0 1 1 3 0V12M14 10.500a1.500 1.500 0 0 1 3 0V12M17 11.500a1.500 1.500 0 0 1 3 0V16a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.700L7 19c-.312-.479-1.407-2.388-3.286-5.728a1.500 1.500 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.280.280L8 13"/></svg>اضغط هنا</span>
+</a>
+</div>
 <footer>تنفيذ الأستاذ عائش المقاطي</footer>
 </main>
 <script>
